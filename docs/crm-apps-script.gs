@@ -12,6 +12,8 @@
  */
 
 const EMAIL_AVISO = 'gabriel@magnustelecom.com.br';
+const COLUNAS = ['Data/hora', 'Nome', 'WhatsApp', 'Condomínio/Empresa', 'Cidade', 'Nº de unidades',
+                 'Perfil', 'Página de origem', 'Status'];
 const STATUS = ['Novo', 'Em contato', 'Visita agendada', 'Proposta enviada', 'Fechado', 'Perdido'];
 
 function doPost(e) {
@@ -24,7 +26,7 @@ function doPost(e) {
     return /^[=+\-@]/.test(v) ? "'" + v : v;
   };
   const linha = [new Date(), limpa(p.nome), limpa(p.whatsapp), limpa(p.condominio), limpa(p.cidade),
-                 limpa(p.unidades), limpa(p.perfil), limpa(p.pagina), 'Novo', '', '', '', ''];
+                 limpa(p.unidades), limpa(p.perfil), limpa(p.pagina), 'Novo'];
 
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
@@ -51,10 +53,12 @@ function doGet() { return resposta({ ok: true, servico: 'CRM AirLocker Recife' }
 function configurar() {
   const sh = planilha();
   sh.setName('Leads');
+  if (sh.getMaxColumns() > COLUNAS.length)               // remove colunas que não são mais usadas
+    sh.deleteColumns(COLUNAS.length + 1, sh.getMaxColumns() - COLUNAS.length);
+  sh.getRange(1, 1, 1, COLUNAS.length).setValues([COLUNAS]);
   sh.setFrozenRows(1);
-  sh.getRange(1, 1, 1, 13).setFontWeight('bold').setBackground('#462AC8').setFontColor('#FFFFFF');
+  sh.getRange(1, 1, 1, COLUNAS.length).setFontWeight('bold').setBackground('#462AC8').setFontColor('#FFFFFF');
   sh.getRange('A:A').setNumberFormat('dd/MM/yyyy HH:mm');
-  sh.getRange('K:K').setNumberFormat('dd/MM/yyyy');
   const regra = SpreadsheetApp.newDataValidation().requireValueInList(STATUS, true).build();
   sh.getRange('I2:I1000').setDataValidation(regra);
   const cores = { 'Novo': '#E8E2FF', 'Em contato': '#FFF4C2', 'Visita agendada': '#D6F5F2',
@@ -62,7 +66,7 @@ function configurar() {
   const regras = Object.keys(cores).map(s => SpreadsheetApp.newConditionalFormatRule()
       .whenTextEqualTo(s).setBackground(cores[s]).setRanges([sh.getRange('I2:I1000')]).build());
   sh.setConditionalFormatRules(regras);
-  [140, 160, 130, 200, 150, 110, 130, 220, 140, 220, 140, 120, 260].forEach((w, i) => sh.setColumnWidth(i + 1, w));
+  [140, 160, 130, 200, 150, 110, 130, 220, 140].forEach((w, i) => sh.setColumnWidth(i + 1, w));
 }
 
 function planilha() { return SpreadsheetApp.getActive().getSheets()[0]; }
