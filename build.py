@@ -73,7 +73,7 @@ CARROSSEL_JS = r"""<script>
   ['mouseenter','focusin','touchstart'].forEach(ev=>c.addEventListener(ev,()=>pausa=true,{passive:true}));
   ['mouseleave','focusout'].forEach(ev=>c.addEventListener(ev,()=>pausa=false));
   c.addEventListener('touchend',()=>setTimeout(()=>pausa=false,5000),{passive:true});
-  if(!reduz) timer=setInterval(()=>{if(!pausa&&!document.hidden) carMover(1);},3500);
+  if(!reduz) timer=setInterval(()=>{if(!pausa&&!document.hidden) carMover(1);},2000);
   marca();
 }
 </script>
