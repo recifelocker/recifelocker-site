@@ -16,7 +16,7 @@ Usado pelo robô semanal para escrever e publicar os artigos do recifelocker.com
 - Cadastro dos moradores: feito uma única vez pela equipe da AirLocker Recife, durante a implantação do armário. Depois, pelo sistema de gestão, o síndico, a administradora, o gerente ou a pessoa responsável tem autonomia para atualizar os cadastros; a equipe da AirLocker Recife também pode fazer isso pelo cliente. Há ainda a opção de autocadastro direto no tablet do armário. Não mencionar reconhecimento facial.
 - Portas com 35,5 cm de largura e 4 alturas: PP 8,75 cm (envelopes, documentos), P 20 cm, M 42,5 cm, G 87,5 cm. Armários com 1,90 m de altura × 90 cm de largura × 50 cm de profundidade (dupla face: 47 cm de largura).
 - Modelos principais (têm o tablet): 9 portas (6P, 2M, 1G), 12 portas (10P, 2M), 16 portas (8PP, 6P, 2M) e dupla face 7 portas (5PP, 2M; só 47 cm de largura, para corredores e espaços estreitos). Auxiliares (ficam ao lado do principal e usam o tablet dele): 10 portas (6P, 3M, 1G), 13 portas (10P, 3M), 16 portas (16P) e 17 portas (8PP, 6P, 3M). Não citar número máximo de auxiliares; dizer que o sistema é ampliado com auxiliares conforme a necessidade.
-- Retirada 24 horas por dia, 7 dias por semana.
+- Entregas e retiradas 24 horas por dia, 7 dias por semana.
 - Painel de gestão: o síndico/gestor acompanha encomendas recebidas, retiradas e pendentes; cada entrega e retirada fica registrada (com foto) para auditoria; cada usuário acessa só as próprias encomendas.
 - Dados: processos em conformidade com a LGPD, servidores em nuvem certificados, monitoramento contínuo.
 - Material: armários em polímero, de produção própria da AirLocker, resistente à umidade e reciclável; hardware e software próprios.
