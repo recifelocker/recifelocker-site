@@ -1,0 +1,447 @@
+#!/usr/bin/env python3
+"""Gera o site estático da AirLocker Recife em ./dist
+
+Uso: python build.py
+Artigos do blog: arquivos .md em content/posts/ com cabeçalho:
+---
+title: Título do artigo
+description: Resumo de até ~155 caracteres (aparece no Google)
+date: 2026-12-28
+slug: titulo-do-artigo
+---
+"""
+import html, json, re, shutil, datetime
+from pathlib import Path
+import markdown
+
+ROOT = Path(__file__).parent
+DIST = ROOT / "dist"
+
+# ---------------- Configuração ----------------
+SITE = {
+    "nome": "AirLocker Recife",
+    "url": "https://recifelocker.com.br",
+    "razao": "Recife Locker Ltda",
+    "email": "contato@recifelocker.com.br",
+    # Link do WhatsApp comercial. Se WHATS_NUMERO for preenchido (ex.: 5581999999999),
+    # o formulário abre o WhatsApp já com a mensagem escrita.
+    "whats_link": "https://wa.me/message/V7A2R2MB55IXK1",
+    "whats_numero": "",
+}
+CIDADES = ["Recife", "Jaboatão dos Guararapes", "Olinda", "Paulista", "Camaragibe",
+           "Cabo de Santo Agostinho", "Ipojuca", "Abreu e Lima", "São Lourenço da Mata",
+           "Igarassu", "Moreno", "Itapissuma", "Ilha de Itamaracá", "Araçoiaba", "Goiana"]
+
+FAQ = [
+    ("Preciso comprar o armário inteligente?",
+     "Não. O armário é instalado no condomínio em regime de locação, com uma mensalidade. O condomínio não precisa investir na compra do equipamento."),
+    ("Como o morador fica sabendo que a encomenda chegou?",
+     "Assim que o entregador deposita a encomenda, o morador recebe uma notificação pelo WhatsApp com um código de 4 dígitos. Ele digita o código no tablet do locker e a porta abre."),
+    ("O armário recebe entregas do iFood e de aplicativos?",
+     "O locker recebe qualquer encomenda que caiba nas portas: compras online, documentos, pacotes de marketplace e entregas de aplicativos. O entregador escolhe o tamanho de porta adequado direto na tela."),
+    ("Como o morador se cadastra?",
+     "O cadastro é feito no próprio tablet do locker: o morador toca em “Autocadastro”, escaneia o QR Code com o celular, preenche bloco, unidade e nome e faz o reconhecimento facial."),
+    ("Quais tamanhos de porta existem?",
+     "As portas têm quatro tamanhos — PP, P, M e G — para envelopes, caixas pequenas, médias e grandes. A combinação de portas varia conforme o modelo escolhido."),
+    ("E se o condomínio precisar de mais portas depois?",
+     "O sistema é modular: começa com um armário principal e pode ser ampliado com armários auxiliares, até 5 armários por sistema."),
+    ("O que o condomínio precisa ter para instalar?",
+     "Um espaço coberto para o armário (cerca de 1,90 m de altura), um ponto de energia e Wi-Fi do condomínio no local, que é por onde o locker se conecta."),
+    ("Vocês atendem a minha cidade?",
+     "Atendemos condomínios residenciais e empresariais em toda a Região Metropolitana do Recife: " + ", ".join(CIDADES[:-1]) + " e " + CIDADES[-1] + "."),
+]
+
+WHATS_SVG = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.2.6 4.4 1.7 6.3L3 29l7.3-1.9c1.8 1 3.8 1.5 5.8 1.5 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23.1c-1.8 0-3.6-.5-5.2-1.4l-.4-.2-4.3 1.1 1.2-4.2-.3-.4c-1-1.6-1.5-3.5-1.5-5.4C5.5 9.9 10.2 5.3 16 5.3s10.5 4.6 10.5 10.3S21.8 26.1 16 26.1zm5.8-7.7c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.6-1.6-1-.8-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 .8.4 1.4.6 1.9.7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>'
+
+e = html.escape
+
+
+def layout(title, description, path, body, extra_head=""):
+    canonical = SITE["url"] + path
+    return f"""<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(description)}">
+<link rel="canonical" href="{canonical}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="{e(SITE['nome'])}">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(description)}">
+<meta property="og:url" content="{canonical}">
+<meta property="og:image" content="{SITE['url']}/assets/img/og.png">
+<meta name="theme-color" content="#462AC8">
+<link rel="icon" href="/assets/img/favicon.png">
+<link rel="preload" href="/assets/fonts/mulish.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css">
+{extra_head}
+</head>
+<body>
+<header class="topo">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="AirLocker Recife — início"><img src="/assets/img/logo-airlocker-recife.png" alt="AirLocker Recife" width="128" height="40"></a>
+    <button class="menu-btn" aria-label="Abrir menu" onclick="document.querySelector('.menu').classList.toggle('aberto')">☰</button>
+    <nav class="menu">
+      <a href="/#como-funciona">Como funciona</a>
+      <a href="/#modelos">Modelos</a>
+      <a href="/area-de-atendimento/">Área de atendimento</a>
+      <a href="/perguntas-frequentes/">Dúvidas</a>
+      <a href="/blog/">Blog</a>
+      <a class="btn btn-whats" href="{SITE['whats_link']}" target="_blank" rel="noopener">Falar no WhatsApp</a>
+    </nav>
+  </div>
+</header>
+<main>
+{body}
+</main>
+<footer class="rodape">
+  <div class="wrap">
+    <div>
+      <img src="/assets/img/logo-airlocker-recife-branco.png" alt="AirLocker Recife" width="122" height="38">
+      <p>Armários inteligentes para receber e retirar encomendas em condomínios da Região Metropolitana do Recife.</p>
+    </div>
+    <div>
+      <h3>Navegação</h3>
+      <ul>
+        <li><a href="/#como-funciona">Como funciona</a></li>
+        <li><a href="/area-de-atendimento/">Área de atendimento</a></li>
+        <li><a href="/perguntas-frequentes/">Perguntas frequentes</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/politica-de-privacidade/">Política de privacidade</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Contato</h3>
+      <ul>
+        <li><a href="{SITE['whats_link']}" target="_blank" rel="noopener">WhatsApp comercial</a></li>
+        <li><a href="mailto:{SITE['email']}">{SITE['email']}</a></li>
+        <li>Região Metropolitana do Recife – PE</li>
+      </ul>
+    </div>
+    <div class="base">© {datetime.date.today().year} {SITE['razao']} · Franquia AirLocker</div>
+  </div>
+</footer>
+<a class="whats-flutuante" href="{SITE['whats_link']}" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">{WHATS_SVG}</a>
+</body>
+</html>"""
+
+
+def jsonld(obj):
+    return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False) + "</script>"
+
+
+BUSINESS = {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": SITE["nome"],
+    "legalName": SITE["razao"],
+    "url": SITE["url"],
+    "email": SITE["email"],
+    "image": SITE["url"] + "/assets/img/locker12.webp",
+    "logo": SITE["url"] + "/assets/img/logo-airlocker-recife.png",
+    "description": "Locação de armários inteligentes (smart lockers) para condomínios na Região Metropolitana do Recife.",
+    "areaServed": [{"@type": "City", "name": c + ", PE"} for c in CIDADES],
+}
+
+
+def form_cta(titulo="Peça uma proposta para o seu condomínio", texto="Conte rapidinho sobre o condomínio e a gente responde pelo WhatsApp com a melhor configuração de armários."):
+    opts = "".join(f"<option>{e(c)}</option>" for c in CIDADES)
+    return f"""
+<section class="sec" id="contato"><div class="wrap">
+  <div class="cta">
+    <div>
+      <span class="kicker" style="color:var(--turquesa)">Orçamento sem compromisso</span>
+      <h2>{e(titulo)}</h2>
+      <p>{e(texto)}</p>
+      <a class="btn btn-borda" href="{SITE['whats_link']}" target="_blank" rel="noopener">Prefiro chamar direto no WhatsApp</a>
+    </div>
+    <form class="form" onsubmit="return enviarWhats(event)">
+      <label>Seu nome<input name="nome" required autocomplete="name"></label>
+      <label>Nome do condomínio<input name="condominio" required></label>
+      <label>Cidade<select name="cidade">{opts}<option>Outra</option></select></label>
+      <label>Nº aproximado de unidades<input name="unidades" inputmode="numeric"></label>
+      <label>Você é<select name="perfil"><option>Síndico(a)</option><option>Administradora</option><option>Conselheiro(a)</option><option>Morador(a)</option><option>Construtora</option></select></label>
+      <button class="btn btn-whats" type="submit">Enviar pelo WhatsApp</button>
+    </form>
+  </div>
+</div></section>
+<script>
+function enviarWhats(ev){{
+  ev.preventDefault();
+  var f=ev.target, t="Olá! Quero uma proposta de armário inteligente AirLocker.%0A"+
+   "Nome: "+encodeURIComponent(f.nome.value)+"%0ACondomínio: "+encodeURIComponent(f.condominio.value)+
+   "%0ACidade: "+encodeURIComponent(f.cidade.value)+"%0AUnidades: "+encodeURIComponent(f.unidades.value)+
+   "%0ASou: "+encodeURIComponent(f.perfil.value);
+  var n="{SITE['whats_numero']}";
+  window.open(n ? "https://wa.me/"+n+"?text="+t : "{SITE['whats_link']}", "_blank");
+  return false;
+}}
+</script>"""
+
+
+def faq_html(items):
+    return '<div class="faq">' + "".join(
+        f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in items) + "</div>"
+
+
+def faq_schema(items):
+    return jsonld({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in items]})
+
+
+# ---------------- Artigos ----------------
+def load_posts():
+    posts = []
+    for f in sorted((ROOT / "content" / "posts").glob("*.md")):
+        raw = f.read_text(encoding="utf-8")
+        m = re.match(r"^---\s*\n(.*?)\n---\s*\n(.*)$", raw, re.S)
+        if not m:
+            continue
+        meta = {}
+        for line in m.group(1).splitlines():
+            if ":" in line:
+                k, v = line.split(":", 1)
+                meta[k.strip()] = v.strip().strip('"')
+        if meta.get("draft", "").lower() == "true":
+            continue
+        meta["slug"] = meta.get("slug") or f.stem
+        meta["html"] = markdown.markdown(m.group(2), extensions=["tables", "sane_lists"])
+        posts.append(meta)
+    posts.sort(key=lambda p: p.get("date", ""), reverse=True)
+    return posts
+
+
+def data_br(iso):
+    try:
+        d = datetime.date.fromisoformat(iso)
+        meses = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"]
+        return f"{d.day} de {meses[d.month - 1]} de {d.year}"
+    except Exception:
+        return iso
+
+
+def post_cards(posts):
+    if not posts:
+        return '<p class="lead">Em breve, artigos com as principais dúvidas de síndicos e moradores sobre armários inteligentes.</p>'
+    return '<div class="posts">' + "".join(
+        f'<a class="post-card" href="/blog/{p["slug"]}/"><span class="data">{data_br(p.get("date", ""))}</span>'
+        f'<h3>{e(p["title"])}</h3><p>{e(p.get("description", ""))}</p></a>' for p in posts) + "</div>"
+
+
+# ---------------- Páginas ----------------
+def page_home(posts):
+    body = f"""
+<section class="hero"><div class="wrap">
+  <div>
+    <span class="kicker" style="color:var(--turquesa)">Região Metropolitana do Recife</span>
+    <h1>Armário inteligente para receber encomendas no seu condomínio</h1>
+    <p class="lead">A portaria para de guardar pacote. O entregador deposita no locker, o morador recebe um código pelo WhatsApp e retira quando quiser — com segurança e sem fila.</p>
+    <div class="acoes">
+      <a class="btn btn-whats" href="#contato">Quero uma proposta</a>
+      <a class="btn btn-borda" href="#como-funciona">Ver como funciona</a>
+    </div>
+    <div class="selos"><span>Locação mensal, sem compra</span><span>Aviso pelo WhatsApp</span><span>Equipe local</span></div>
+  </div>
+  <div class="hero-img"><img src="/assets/img/locker12.webp" alt="Armário inteligente AirLocker de 12 portas com tablet" width="520" height="975" fetchpriority="high"></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <span class="kicker">Por que ter um locker</span>
+  <h2>Menos trabalho para a portaria, mais praticidade para o morador</h2>
+  <div class="grade g3" style="margin-top:28px">
+    <div class="card"><div class="ico">1</div><h3>Portaria livre</h3><p>Os porteiros deixam de receber, guardar e entregar pacotes, e voltam a cuidar do que importa: o acesso e a segurança do prédio.</p></div>
+    <div class="card"><div class="ico">2</div><h3>Retirada a qualquer hora</h3><p>O morador retira a encomenda quando chegar em casa, com o código de 4 dígitos que recebe pelo WhatsApp.</p></div>
+    <div class="card"><div class="ico">3</div><h3>Registro de cada entrega</h3><p>O tablet registra uma foto de cada encomenda depositada. Fim do “o pacote sumiu na portaria”.</p></div>
+    <div class="card"><div class="ico">4</div><h3>Sem investimento</h3><p>O condomínio não compra o equipamento: paga uma mensalidade pela locação do armário.</p></div>
+    <div class="card"><div class="ico">5</div><h3>Cresce com o condomínio</h3><p>Começa com um armário principal e pode ganhar armários auxiliares, até 5 por sistema.</p></div>
+    <div class="card"><div class="ico">6</div><h3>Atendimento local</h3><p>Instalação e suporte com equipe na Região Metropolitana do Recife, sem depender de outro estado.</p></div>
+  </div>
+</div></section>
+
+<section class="sec sec-claro" id="como-funciona"><div class="wrap">
+  <span class="kicker">Como funciona</span>
+  <h2>Da entrega à retirada, sem complicação</h2>
+  <div class="grade g2" style="margin-top:28px">
+    <div class="card"><h3>Entrega</h3><ol class="passos">
+      <li>Na tela do locker, o entregador toca em <strong>“Entregar”</strong>.</li>
+      <li>Seleciona o <strong>tamanho da porta</strong> disponível.</li>
+      <li>Informa o <strong>bloco</strong> e a <strong>unidade</strong> e escolhe o morador.</li>
+      <li>O tablet registra uma <strong>foto da encomenda</strong>.</li>
+      <li>A porta abre, ele deposita e <strong>fecha a porta</strong>.</li>
+    </ol></div>
+    <div class="card"><h3>Retirada</h3><ol class="passos">
+      <li>O morador recebe a notificação pelo <strong>WhatsApp</strong>.</li>
+      <li>Com o <strong>código de 4 dígitos</strong> em mãos, vai até o locker.</li>
+      <li>Toca em <strong>“Retirar”</strong> e digita o código.</li>
+      <li>A porta da encomenda abre.</li>
+      <li>Retira a encomenda e <strong>fecha a porta</strong>.</li>
+    </ol></div>
+  </div>
+  <p style="margin-top:22px;color:var(--texto-suave)">O cadastro dos moradores é feito no próprio tablet: autocadastro com QR Code e reconhecimento facial.</p>
+</div></section>
+
+<section class="sec" id="modelos"><div class="wrap">
+  <span class="kicker">Modelos</span>
+  <h2>Um armário para cada tamanho de condomínio</h2>
+  <p class="lead">Todos os modelos têm 1,90 m de altura e portas em quatro tamanhos (PP, P, M e G). O armário principal traz o tablet; os auxiliares ampliam a quantidade de portas.</p>
+  <div class="grade g3" style="margin-top:28px">
+    <div class="card modelo"><img src="/assets/img/locker9.webp" alt="Armário principal AirLocker de 9 portas" width="275" height="500" loading="lazy"><h3>Principal 9 portas</h3><span class="tag">Inclui porta G para caixas maiores</span></div>
+    <div class="card modelo"><img src="/assets/img/locker12.webp" alt="Armário principal AirLocker de 12 portas" width="267" height="500" loading="lazy"><h3>Principal 12 portas</h3><span class="tag">Mais portas pequenas</span></div>
+    <div class="card modelo"><img src="/assets/img/locker16.webp" alt="Armário principal AirLocker de 16 portas" width="278" height="500" loading="lazy"><h3>Principal 16 portas</h3><span class="tag">Portas PP para envelopes</span></div>
+  </div>
+  <p style="margin-top:18px;color:var(--texto-suave)">Armários auxiliares de 10 a 17 portas podem ser somados ao principal. A gente indica a combinação certa pelo número de unidades e pelo volume de entregas do condomínio.</p>
+</div></section>
+
+<section class="sec sec-claro"><div class="wrap">
+  <span class="kicker">Área de atendimento</span>
+  <h2>Atendemos toda a Região Metropolitana do Recife</h2>
+  <ul class="cidades">{''.join(f'<li>{e(c)}</li>' for c in CIDADES)}</ul>
+  <p style="margin-top:22px"><a href="/area-de-atendimento/">Ver detalhes da área de atendimento →</a></p>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <span class="kicker">Blog</span>
+  <h2>Dúvidas de síndicos e moradores</h2>
+  {post_cards(posts[:3])}
+  {'<p style="margin-top:22px"><a href="/blog/">Ver todos os artigos →</a></p>' if posts else ''}
+</div></section>
+
+<section class="sec sec-claro"><div class="wrap">
+  <span class="kicker">Perguntas frequentes</span>
+  <h2>O que os condomínios mais perguntam</h2>
+  {faq_html(FAQ[:5])}
+  <p><a href="/perguntas-frequentes/">Ver todas as perguntas →</a></p>
+</div></section>
+{form_cta()}
+"""
+    return layout("Armário inteligente para condomínio em Recife | AirLocker Recife",
+                  "Locação de armários inteligentes (smart lockers) para condomínios em Recife e Região Metropolitana. Encomendas com aviso pelo WhatsApp e retirada 24h.",
+                  "/", body, jsonld(BUSINESS) + faq_schema(FAQ[:5]))
+
+
+def page_area():
+    nucleo = CIDADES[:7]
+    body = f"""
+<section class="sec"><div class="wrap artigo">
+  <div class="migalha"><a href="/">Início</a> › Área de atendimento</div>
+  <h1>Área de atendimento: Região Metropolitana do Recife</h1>
+  <p class="lead">A AirLocker Recife instala e dá suporte a armários inteligentes em condomínios residenciais e empresariais dos 15 municípios da Região Metropolitana do Recife.</p>
+  <h2>Municípios atendidos</h2>
+  <ul class="cidades">{''.join(f'<li>{e(c)}</li>' for c in CIDADES)}</ul>
+  <h2>Onde estão a maioria dos nossos atendimentos</h2>
+  <p>A maior concentração de condomínios verticais da região está em {', '.join(nucleo[:-1])} e {nucleo[-1]} — incluindo bairros como Boa Viagem, Pina, Graças, Espinheiro, Casa Forte e Madalena, no Recife; Piedade e Candeias, em Jaboatão; e Porto de Galinhas e Muro Alto, em Ipojuca.</p>
+  <h2>Seu condomínio fica fora da lista?</h2>
+  <p>Fale com a gente mesmo assim. Avaliamos cada caso, e podemos indicar a unidade AirLocker mais próxima.</p>
+</div></section>
+{form_cta()}
+"""
+    return layout("Área de atendimento — Região Metropolitana do Recife | AirLocker Recife",
+                  "Armários inteligentes para condomínios em Recife, Jaboatão, Olinda, Paulista, Camaragibe, Cabo, Ipojuca e demais municípios da RMR.",
+                  "/area-de-atendimento/", body, jsonld(BUSINESS))
+
+
+def page_faq():
+    body = f"""
+<section class="sec"><div class="wrap artigo">
+  <div class="migalha"><a href="/">Início</a> › Perguntas frequentes</div>
+  <h1>Perguntas frequentes sobre o armário inteligente</h1>
+  <p class="lead">Tudo o que síndicos, administradoras e moradores costumam perguntar antes de instalar um locker no condomínio.</p>
+  {faq_html(FAQ)}
+</div></section>
+{form_cta()}
+"""
+    return layout("Perguntas frequentes sobre armário inteligente para condomínio | AirLocker Recife",
+                  "Como funciona o locker, quanto custa, como o morador é avisado, tamanhos de porta e o que o condomínio precisa para instalar.",
+                  "/perguntas-frequentes/", body, faq_schema(FAQ))
+
+
+def page_blog(posts):
+    body = f"""
+<section class="sec"><div class="wrap">
+  <div class="migalha"><a href="/">Início</a> › Blog</div>
+  <h1>Blog AirLocker Recife</h1>
+  <p class="lead">Artigos práticos sobre encomendas, portaria e armários inteligentes em condomínios da Região Metropolitana do Recife.</p>
+  <div style="margin-top:28px">{post_cards(posts)}</div>
+</div></section>
+"""
+    return layout("Blog | AirLocker Recife", "Dúvidas de síndicos e moradores sobre armários inteligentes, encomendas e portaria em condomínios do Recife e região.", "/blog/", body)
+
+
+def page_post(p, posts):
+    outros = [x for x in posts if x["slug"] != p["slug"]][:3]
+    art = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "description": p.get("description", ""),
+           "datePublished": p.get("date", ""), "dateModified": p.get("updated", p.get("date", "")),
+           "author": {"@type": "Organization", "name": SITE["nome"]}, "publisher": {"@type": "Organization", "name": SITE["nome"], "logo": {"@type": "ImageObject", "url": SITE["url"] + "/assets/img/logo-airlocker-recife.png"}},
+           "mainEntityOfPage": SITE["url"] + f"/blog/{p['slug']}/"}
+    body = f"""
+<section class="sec"><div class="wrap"><article class="artigo">
+  <div class="migalha"><a href="/">Início</a> › <a href="/blog/">Blog</a></div>
+  <h1>{e(p['title'])}</h1>
+  <p class="data">{data_br(p.get('date', ''))} · AirLocker Recife</p>
+  {p['html']}
+  <div class="caixa-cta">
+    <h2>Quer um armário inteligente no seu condomínio?</h2>
+    <p>A AirLocker Recife atende toda a Região Metropolitana do Recife, em regime de locação mensal. Fale com a gente e receba uma proposta.</p>
+    <a class="btn btn-whats" href="{SITE['whats_link']}" target="_blank" rel="noopener">Pedir proposta pelo WhatsApp</a>
+  </div>
+</article>
+{('<div style="max-width:760px;margin:48px auto 0"><h2>Leia também</h2>' + post_cards(outros) + '</div>') if outros else ''}
+</div></section>
+"""
+    return layout(p["title"] + " | AirLocker Recife", p.get("description", ""), f"/blog/{p['slug']}/", body, jsonld(art))
+
+
+def page_privacidade():
+    body = f"""
+<section class="sec"><div class="wrap artigo">
+  <h1>Política de privacidade</h1>
+  <p>Este site é mantido pela {SITE['razao']}, franquia AirLocker na Região Metropolitana do Recife.</p>
+  <h2>Quais dados coletamos</h2>
+  <p>O site não usa formulários que gravem seus dados em servidores próprios. Ao pedir uma proposta, as informações que você preenche (nome, condomínio, cidade, número de unidades e perfil) são enviadas por você diretamente para o nosso WhatsApp comercial.</p>
+  <h2>Como usamos</h2>
+  <p>Usamos esses dados apenas para responder ao seu contato e elaborar a proposta. Não vendemos nem compartilhamos seus dados com terceiros para fins de marketing.</p>
+  <h2>Seus direitos (LGPD)</h2>
+  <p>Você pode pedir a qualquer momento o acesso, a correção ou a exclusão dos seus dados pelo e-mail <a href="mailto:{SITE['email']}">{SITE['email']}</a>.</p>
+</div></section>
+"""
+    return layout("Política de privacidade | AirLocker Recife", "Como a AirLocker Recife trata os dados enviados pelo site.", "/politica-de-privacidade/", body)
+
+
+def page_404():
+    body = """<section class="sec"><div class="wrap artigo"><h1>Página não encontrada</h1><p>O endereço que você procurou não existe ou mudou de lugar.</p><p><a class="btn btn-roxo" href="/">Voltar para o início</a></p></div></section>"""
+    return layout("Página não encontrada | AirLocker Recife", "Página não encontrada.", "/404", body)
+
+
+def write(path, content):
+    out = DIST / path
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(content, encoding="utf-8")
+
+
+def main():
+    if DIST.exists():
+        shutil.rmtree(DIST)
+    shutil.copytree(ROOT / "assets", DIST / "assets")
+    posts = load_posts()
+    write("index.html", page_home(posts))
+    write("area-de-atendimento/index.html", page_area())
+    write("perguntas-frequentes/index.html", page_faq())
+    write("blog/index.html", page_blog(posts))
+    for p in posts:
+        write(f"blog/{p['slug']}/index.html", page_post(p, posts))
+    write("politica-de-privacidade/index.html", page_privacidade())
+    write("404.html", page_404())
+    today = datetime.date.today().isoformat()
+    urls = ["/", "/area-de-atendimento/", "/perguntas-frequentes/", "/blog/", "/politica-de-privacidade/"]
+    items = [(u, today) for u in urls] + [(f"/blog/{p['slug']}/", p.get("updated", p.get("date", today))) for p in posts]
+    write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+          "".join(f"  <url><loc>{SITE['url']}{u}</loc><lastmod>{d}</lastmod></url>\n" for u, d in items) + "</urlset>\n")
+    write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE['url']}/sitemap.xml\n")
+    print(f"OK: {len(posts)} artigo(s) publicados em {DIST}")
+
+
+if __name__ == "__main__":
+    main()
