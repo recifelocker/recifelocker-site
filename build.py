@@ -57,6 +57,28 @@ FAQ = [
      "Atendemos condomínios residenciais e empresariais, empresas, coworkings e universidades em toda a Região Metropolitana do Recife: " + ", ".join(CIDADES[:-1]) + " e " + CIDADES[-1] + "."),
 ]
 
+CARROSSEL_JS = r"""<script>
+{
+  const t=document.getElementById('trilho'), sl=[...t.children], pts=document.getElementById('pontos');
+  sl.forEach((_,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Ir para a foto '+(i+1));b.onclick=()=>ir(i);pts.appendChild(b);});
+  const atual=()=>{let m=0,d=1e9;sl.forEach((s,i)=>{const x=Math.abs(s.offsetLeft-sl[0].offsetLeft-t.scrollLeft);if(x<d){d=x;m=i;}});return m;};
+  const marca=()=>{const a=atual();[...pts.children].forEach((b,i)=>b.classList.toggle('on',i===a));};
+  const ir=i=>{i=(i+sl.length)%sl.length;t.scrollTo({left:sl[i].offsetLeft-sl[0].offsetLeft,behavior:'smooth'});};
+  window.carMover=d=>{const a=atual();const fim=t.scrollLeft+t.clientWidth>=t.scrollWidth-4;ir(d>0&&fim?0:a+d);};
+  t.addEventListener('scroll',()=>requestAnimationFrame(marca),{passive:true});
+  t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();carMover(1);}if(e.key==='ArrowLeft'){e.preventDefault();carMover(-1);}});
+  const reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let pausa=false, timer=null;
+  const c=document.getElementById('carrossel');
+  ['mouseenter','focusin','touchstart'].forEach(ev=>c.addEventListener(ev,()=>pausa=true,{passive:true}));
+  ['mouseleave','focusout'].forEach(ev=>c.addEventListener(ev,()=>pausa=false));
+  c.addEventListener('touchend',()=>setTimeout(()=>pausa=false,5000),{passive:true});
+  if(!reduz) timer=setInterval(()=>{if(!pausa&&!document.hidden) carMover(1);},3500);
+  marca();
+}
+</script>
+"""
+
 WHATS_SVG = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.2.6 4.4 1.7 6.3L3 29l7.3-1.9c1.8 1 3.8 1.5 5.8 1.5 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23.1c-1.8 0-3.6-.5-5.2-1.4l-.4-.2-4.3 1.1 1.2-4.2-.3-.4c-1-1.6-1.5-3.5-1.5-5.4C5.5 9.9 10.2 5.3 16 5.3s10.5 4.6 10.5 10.3S21.8 26.1 16 26.1zm5.8-7.7c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.6-1.6-1-.8-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 .8.4 1.4.6 1.9.7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>'
 
 e = html.escape
@@ -348,13 +370,13 @@ def page_home(posts):
   <span class="kicker">Instalações reais</span>
   <h2>Armários AirLocker <span class="d">instalados</span></h2>
   <p class="lead">Do hall de entrada à área de serviço: o sistema se adapta ao espaço disponível, com armários lado a lado, em “L” ou em módulos separados.</p>
-  <div class="galeria">
-    <figure class="g-larga"><img src="/assets/img/instalacao-condominio-1.webp" alt="Conjunto de armários inteligentes AirLocker instalado no hall de um condomínio" width="1100" height="825" loading="lazy"><figcaption>Conjunto com armário principal e auxiliares no hall do condomínio</figcaption></figure>
-    <figure><img src="/assets/img/instalacao-condominio-2.webp" alt="Armários inteligentes AirLocker instalados em formato de L no térreo de um condomínio" width="825" height="1100" loading="lazy"><figcaption>Instalação em “L”, aproveitando o canto</figcaption></figure>
-    <figure><img src="/assets/img/principal-e-auxiliar.webp" alt="Armário principal AirLocker com tablet ao lado de um armário auxiliar" width="480" height="640" loading="lazy"><figcaption>Armário principal (com tablet) e auxiliar</figcaption></figure>
-    <figure><img src="/assets/img/instalacao-empresa-1.webp" alt="Armário inteligente AirLocker instalado em corredor de empresa" width="694" height="1100" loading="lazy"><figcaption>Também para empresas e espaços comerciais</figcaption></figure>
-    <figure><img src="/assets/img/instalacao-empresa-2.webp" alt="Armário inteligente AirLocker com tablet ligado" width="685" height="1100" loading="lazy"><figcaption>Tela do tablet pronta para entrega e retirada</figcaption></figure>
+  <div class="carrossel" id="carrossel" aria-roledescription="carrossel" aria-label="Fotos de armários AirLocker instalados">
+    <div class="trilho" id="trilho" tabindex="0"><figure class="slide"><img src="/assets/img/instalacao-condominio-1.webp" alt="Conjunto de armários inteligentes AirLocker no hall de um condomínio" loading="lazy"><figcaption>Conjunto com armário principal e auxiliares no hall do condomínio</figcaption></figure><figure class="slide"><img src="/assets/img/instalacao-condominio-3.webp" alt="Armário principal AirLocker com tablet e armário auxiliar instalados lado a lado" loading="lazy"><figcaption>Principal com tablet e auxiliar lado a lado</figcaption></figure><figure class="slide"><img src="/assets/img/armario-portas-abertas.webp" alt="Armários AirLocker com as portas abertas mostrando os compartimentos de vários tamanhos" loading="lazy"><figcaption>Portas em vários tamanhos, de envelopes a caixas maiores</figcaption></figure><figure class="slide"><img src="/assets/img/instalacao-condominio-2.webp" alt="Armários inteligentes AirLocker instalados em formato de L no térreo de um condomínio" loading="lazy"><figcaption>Instalação em “L”, aproveitando o canto</figcaption></figure><figure class="slide"><img src="/assets/img/principal-e-auxiliar.webp" alt="Armário principal AirLocker com tablet ao lado de um armário auxiliar" loading="lazy"><figcaption>Armário principal (com tablet) e auxiliar</figcaption></figure><figure class="slide"><img src="/assets/img/instalacao-empresa-1.webp" alt="Armário inteligente AirLocker instalado em corredor de empresa" loading="lazy"><figcaption>Também para empresas e espaços comerciais</figcaption></figure><figure class="slide"><img src="/assets/img/instalacao-empresa-2.webp" alt="Armário inteligente AirLocker com tablet ligado" loading="lazy"><figcaption>Tela do tablet pronta para entrega e retirada</figcaption></figure></div>
+    <button class="seta ant" type="button" aria-label="Foto anterior" onclick="carMover(-1)">‹</button>
+    <button class="seta prox" type="button" aria-label="Próxima foto" onclick="carMover(1)">›</button>
   </div>
+  <div class="pontos" id="pontos"></div>
+{CARROSSEL_JS}
 </div></section>
 
 <section class="sec"><div class="wrap">
