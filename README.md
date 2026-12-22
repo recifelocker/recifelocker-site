@@ -2,10 +2,10 @@
 
 Site estático da franquia AirLocker Recife (Recife Locker Ltda), hospedado no Cloudflare Pages.
 
-## Publicação (Cloudflare Pages)
-- Build command: `pip install -r requirements.txt && python build.py`
-- Build output directory: `dist`
-- Variável de ambiente: `PYTHON_VERSION = 3.12`
+## Publicação (Cloudflare Workers – static assets)
+- A pasta `dist/` já vai pronta no repositório (gerada com `python build.py` antes de cada commit).
+- O `wrangler.jsonc` aponta o Cloudflare para `./dist`. Deploy command: `npx wrangler deploy`.
+- Sempre que mudar algo em `content/` ou `build.py`, rode `python build.py` e faça commit de `dist/` junto.
 
 ## Blog
 Cada artigo é um arquivo `.md` em `content/posts/`, com cabeçalho:
