@@ -249,7 +249,7 @@ def page_home(posts):
     </div>
     <div class="selos"><span>Locação mensal, sem compra</span><span>Aviso pelo WhatsApp</span><span>Retirada 24 horas</span><span>Equipe local</span></div>
   </div>
-  <div class="hero-img"><div class="brilho"></div><img class="foto" src="/assets/img/hero-instalacao.webp" alt="Conjunto de armários inteligentes AirLocker instalado no hall de um condomínio" width="900" height="1125" fetchpriority="high"></div>
+  <div class="hero-img"><div class="brilho"></div><img class="render" src="/assets/img/locker12.webp" alt="Armário inteligente AirLocker de 12 portas com tablet" width="520" height="975" fetchpriority="high"></div>
 </div></section>
 
 <section class="sec"><div class="wrap">
