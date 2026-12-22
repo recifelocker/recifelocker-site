@@ -40,15 +40,19 @@ FAQ = [
     ("O armário recebe entregas do iFood e de aplicativos?",
      "O locker recebe qualquer encomenda que caiba nas portas: compras online, documentos, pacotes de marketplace e entregas de aplicativos. O entregador escolhe o tamanho de porta adequado direto na tela."),
     ("Como os moradores são cadastrados?",
-     "O cadastro é feito por um sistema de gestão on-line. O síndico, o gerente ou a administradora pode incluir e atualizar os dados dos moradores a qualquer momento, ou a equipe da AirLocker Recife faz isso pelo condomínio."),
+     "De dois jeitos: pelo sistema de gestão on-line, onde o síndico, o gerente ou a administradora inclui e atualiza os dados dos moradores (ou a equipe da AirLocker Recife faz isso pelo condomínio), ou pelo autocadastro no tablet do locker, em que o próprio morador escaneia um QR Code com o celular e preenche seus dados."),
     ("Quais tamanhos de porta existem?",
-     "As portas têm quatro tamanhos — PP, P, M e G — para envelopes, caixas pequenas, médias e grandes. A combinação de portas varia conforme o modelo escolhido."),
+     "As portas têm 35,5 cm de largura e quatro alturas: PP (8,75 cm) para envelopes e documentos, P (20 cm), M (42,5 cm) e G (87,5 cm) para caixas maiores. A combinação de portas varia conforme o modelo escolhido."),
+    ("O morador pode retirar a encomenda a qualquer hora?",
+     "Sim. A retirada funciona 24 horas por dia, 7 dias por semana: basta digitar no tablet o código recebido pelo WhatsApp."),
+    ("O síndico consegue acompanhar as entregas?",
+     "Sim. O painel de gestão mostra as encomendas recebidas, retiradas e pendentes, com o histórico de cada operação registrado para conferência."),
     ("E se o condomínio precisar de mais portas depois?",
-     "O sistema é modular: começa com um armário principal e pode ser ampliado com armários auxiliares, até 5 armários por sistema."),
+     "O sistema é modular: começa com um armário principal, que tem o tablet, e pode ser ampliado com armários auxiliares ao lado dele, conforme o volume de entregas aumenta."),
     ("O que o condomínio precisa ter para instalar?",
      "Um espaço coberto para o armário (cerca de 1,90 m de altura), um ponto de energia e Wi-Fi do condomínio no local, que é por onde o locker se conecta."),
     ("Vocês atendem a minha cidade?",
-     "Atendemos condomínios residenciais e empresariais em toda a Região Metropolitana do Recife: " + ", ".join(CIDADES[:-1]) + " e " + CIDADES[-1] + "."),
+     "Atendemos condomínios residenciais e empresariais, empresas, coworkings e universidades em toda a Região Metropolitana do Recife: " + ", ".join(CIDADES[:-1]) + " e " + CIDADES[-1] + "."),
 ]
 
 WHATS_SVG = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.2.6 4.4 1.7 6.3L3 29l7.3-1.9c1.8 1 3.8 1.5 5.8 1.5 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23.1c-1.8 0-3.6-.5-5.2-1.4l-.4-.2-4.3 1.1 1.2-4.2-.3-.4c-1-1.6-1.5-3.5-1.5-5.4C5.5 9.9 10.2 5.3 16 5.3s10.5 4.6 10.5 10.3S21.8 26.1 16 26.1zm5.8-7.7c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.6-1.6-1-.8-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 .8.4 1.4.6 1.9.7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>'
@@ -142,7 +146,7 @@ BUSINESS = {
     "email": SITE["email"],
     "image": SITE["url"] + "/assets/img/locker12.webp",
     "logo": SITE["url"] + "/assets/img/logo-airlocker-recife.png",
-    "description": "Locação de armários inteligentes (smart lockers) para condomínios na Região Metropolitana do Recife.",
+    "description": "Locação de armários inteligentes (smart lockers) para condomínios, empresas, coworkings e universidades na Região Metropolitana do Recife.",
     "areaServed": [{"@type": "City", "name": c + ", PE"} for c in CIDADES],
 }
 
@@ -236,14 +240,14 @@ def page_home(posts):
     body = f"""
 <section class="hero"><div class="wrap">
   <div>
-    <span class="kicker" style="color:var(--turquesa)">Região Metropolitana do Recife</span>
+    <span class="kicker" style="color:var(--turquesa)">Condomínios e empresas · Região Metropolitana do Recife</span>
     <h1>Armário inteligente para receber encomendas no seu condomínio</h1>
     <p class="lead">A portaria para de guardar pacote. O entregador deposita no locker, o morador recebe um código pelo WhatsApp e retira quando quiser — com segurança e sem fila.</p>
     <div class="acoes">
       <a class="btn btn-whats" href="#contato">Quero uma proposta</a>
       <a class="btn btn-borda" href="#como-funciona">Ver como funciona</a>
     </div>
-    <div class="selos"><span>Locação mensal, sem compra</span><span>Aviso pelo WhatsApp</span><span>Equipe local</span></div>
+    <div class="selos"><span>Locação mensal, sem compra</span><span>Aviso pelo WhatsApp</span><span>Retirada 24 horas</span><span>Equipe local</span></div>
   </div>
   <div class="hero-img"><img src="/assets/img/locker12.webp" alt="Armário inteligente AirLocker de 12 portas com tablet" width="520" height="975" fetchpriority="high"></div>
 </div></section>
@@ -253,10 +257,10 @@ def page_home(posts):
   <h2>Menos trabalho para a portaria, mais praticidade para o morador</h2>
   <div class="grade g3" style="margin-top:28px">
     <div class="card"><div class="ico">1</div><h3>Portaria livre</h3><p>Os porteiros deixam de receber, guardar e entregar pacotes, e voltam a cuidar do que importa: o acesso e a segurança do prédio.</p></div>
-    <div class="card"><div class="ico">2</div><h3>Retirada a qualquer hora</h3><p>O morador retira a encomenda quando chegar em casa, com o código de 4 dígitos que recebe pelo WhatsApp.</p></div>
+    <div class="card"><div class="ico">2</div><h3>Retirada 24 horas</h3><p>O morador retira quando quiser, 24 horas por dia, 7 dias por semana, com o código de 4 dígitos que recebe pelo WhatsApp.</p></div>
     <div class="card"><div class="ico">3</div><h3>Registro de cada entrega</h3><p>O tablet registra uma foto de cada encomenda depositada. Fim do “o pacote sumiu na portaria”.</p></div>
     <div class="card"><div class="ico">4</div><h3>Sem investimento</h3><p>O condomínio não compra o equipamento: paga uma mensalidade pela locação do armário.</p></div>
-    <div class="card"><div class="ico">5</div><h3>Cresce com o condomínio</h3><p>Começa com um armário principal e pode ganhar armários auxiliares, até 5 por sistema.</p></div>
+    <div class="card"><div class="ico">5</div><h3>Cresce com o condomínio</h3><p>Começa com um armário principal e ganha armários auxiliares conforme o volume de entregas aumenta.</p></div>
     <div class="card"><div class="ico">6</div><h3>Atendimento local</h3><p>Instalação e suporte com equipe na Região Metropolitana do Recife, sem depender de outro estado.</p></div>
   </div>
 </div></section>
@@ -280,19 +284,45 @@ def page_home(posts):
       <li>Retira a encomenda e <strong>fecha a porta</strong>.</li>
     </ol></div>
   </div>
-  <p style="margin-top:22px;color:var(--texto-suave)">O cadastro dos moradores é feito por um sistema de gestão on-line: o síndico, o gerente ou a administradora atualiza os dados, ou a equipe da AirLocker Recife faz isso pelo condomínio.</p>
+  <p style="margin-top:22px;color:var(--texto-suave)"><strong>Cadastro dos moradores:</strong> pelo sistema de gestão on-line (o síndico, o gerente ou a administradora atualiza os dados, ou a equipe da AirLocker Recife faz isso pelo condomínio) ou por autocadastro no tablet do locker, com QR Code no celular.</p>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <span class="kicker">Gestão e segurança</span>
+  <h2>Mais controle para o síndico, mais tranquilidade para todos</h2>
+  <div class="grade g3" style="margin-top:28px">
+    <div class="card"><div class="ico">▦</div><h3>Painel de gestão</h3><p>Acompanhe encomendas recebidas, retiradas e pendentes em tempo real, sem planilha nem caderno de portaria.</p></div>
+    <div class="card"><div class="ico">✓</div><h3>Rastreabilidade completa</h3><p>Cada entrega e cada retirada fica registrada, com foto da encomenda, para auditoria e conferência.</p></div>
+    <div class="card"><div class="ico">🔒</div><h3>Acesso individual</h3><p>Cada morador acessa só as próprias encomendas, com o código que recebe no WhatsApp.</p></div>
+    <div class="card"><div class="ico">◎</div><h3>Dados protegidos</h3><p>Processos em conformidade com a LGPD e servidores em nuvem certificados, com monitoramento contínuo.</p></div>
+    <div class="card"><div class="ico">≈</div><h3>Feito para o clima do Recife</h3><p>Armários fabricados em polímero, resistente à umidade e pensado para diferentes ambientes e condições climáticas.</p></div>
+    <div class="card"><div class="ico">♻</div><h3>Material sustentável</h3><p>Polímero reciclável e produção própria da AirLocker, com hardware e software desenvolvidos pela marca.</p></div>
+  </div>
+</div></section>
+
+<section class="sec sec-claro"><div class="wrap">
+  <span class="kicker">Para quem</span>
+  <h2>Onde o armário inteligente faz diferença</h2>
+  <div class="grade g4" style="margin-top:28px">
+    <div class="card"><h3>Condomínios</h3><p>Residenciais e empresariais, com portaria presencial ou remota.</p></div>
+    <div class="card"><h3>Empresas</h3><p>Correspondências e encomendas dos colaboradores organizadas, sem sobrecarregar a recepção.</p></div>
+    <div class="card"><h3>Coworkings</h3><p>Cada membro retira as próprias entregas, no próprio horário.</p></div>
+    <div class="card"><h3>Universidades</h3><p>Entregas para alunos e departamentos com registro de cada retirada.</p></div>
+  </div>
 </div></section>
 
 <section class="sec" id="modelos"><div class="wrap">
   <span class="kicker">Modelos</span>
-  <h2>Um armário para cada tamanho de condomínio</h2>
-  <p class="lead">Todos os modelos têm 1,90 m de altura e portas em quatro tamanhos (PP, P, M e G). O armário principal traz o tablet; os auxiliares ampliam a quantidade de portas.</p>
-  <div class="grade g3" style="margin-top:28px">
-    <div class="card modelo"><img src="/assets/img/locker9.webp" alt="Armário principal AirLocker de 9 portas" width="275" height="500" loading="lazy"><h3>Principal 9 portas</h3><span class="tag">Inclui porta G para caixas maiores</span></div>
-    <div class="card modelo"><img src="/assets/img/locker12.webp" alt="Armário principal AirLocker de 12 portas" width="267" height="500" loading="lazy"><h3>Principal 12 portas</h3><span class="tag">Mais portas pequenas</span></div>
-    <div class="card modelo"><img src="/assets/img/locker16.webp" alt="Armário principal AirLocker de 16 portas" width="278" height="500" loading="lazy"><h3>Principal 16 portas</h3><span class="tag">Portas PP para envelopes</span></div>
+  <h2>Monte o locker do tamanho do seu espaço</h2>
+  <p class="lead">Todo locker começa por um armário principal, que tem o tablet. Ao lado dele entram armários auxiliares para ampliar a quantidade de portas. Os armários têm 1,90 m de altura, 90 cm de largura e 50 cm de profundidade.</p>
+  <h3 style="margin-top:30px">Armários principais (com tablet)</h3>
+  <div class="grade g4" style="margin-top:14px"><div class="card modelo"><img src="/assets/img/principal-9.webp" alt="Armário principal AirLocker de 9 portas" width="420" height="762" loading="lazy"><h3>Principal 9 portas</h3><p style="margin-bottom:10px">6 P · 2 M · 1 G</p></div><div class="card modelo"><img src="/assets/img/principal-12.webp" alt="Armário principal AirLocker de 12 portas" width="420" height="788" loading="lazy"><h3>Principal 12 portas</h3><p style="margin-bottom:10px">10 P · 2 M</p></div><div class="card modelo"><img src="/assets/img/principal-16.webp" alt="Armário principal AirLocker de 16 portas" width="420" height="754" loading="lazy"><h3>Principal 16 portas</h3><p style="margin-bottom:10px">8 PP · 6 P · 2 M</p></div><div class="card modelo"><img src="/assets/img/dupla-face-7.webp" alt="Armário principal AirLocker dupla face de 7 portas" width="357" height="800" loading="lazy"><h3>Principal dupla face 7 portas</h3><p style="margin-bottom:10px">5 PP · 2 M · só 47 cm de largura</p></div></div>
+  <h3 style="margin-top:34px">Armários auxiliares</h3>
+  <div class="grade g4" style="margin-top:14px"><div class="card modelo"><img src="/assets/img/auxiliar-10.webp" alt="Armário auxiliar AirLocker de 10 portas" width="420" height="748" loading="lazy"><h3>Auxiliar 10 portas</h3><p style="margin-bottom:10px">6 P · 3 M · 1 G</p></div><div class="card modelo"><img src="/assets/img/auxiliar-13.webp" alt="Armário auxiliar AirLocker de 13 portas" width="420" height="740" loading="lazy"><h3>Auxiliar 13 portas</h3><p style="margin-bottom:10px">10 P · 3 M</p></div><div class="card modelo"><img src="/assets/img/auxiliar-16.webp" alt="Armário auxiliar AirLocker de 16 portas" width="401" height="800" loading="lazy"><h3>Auxiliar 16 portas</h3><p style="margin-bottom:10px">16 P</p></div><div class="card modelo"><img src="/assets/img/auxiliar-17.webp" alt="Armário auxiliar AirLocker de 17 portas" width="420" height="747" loading="lazy"><h3>Auxiliar 17 portas</h3><p style="margin-bottom:10px">8 PP · 6 P · 3 M</p></div></div>
+  <div class="card" style="margin-top:26px">
+    <h3>Tamanhos de porta</h3>
+    <p>Todas as portas têm 35,5 cm de largura. A altura muda conforme o tamanho: <strong>PP</strong> 8,75 cm (envelopes e documentos) · <strong>P</strong> 20 cm · <strong>M</strong> 42,5 cm · <strong>G</strong> 87,5 cm (caixas maiores). A gente indica a combinação certa pelo número de unidades e pelo volume de entregas do seu condomínio ou empresa.</p>
   </div>
-  <p style="margin-top:18px;color:var(--texto-suave)">Armários auxiliares de 10 a 17 portas podem ser somados ao principal. A gente indica a combinação certa pelo número de unidades e pelo volume de entregas do condomínio.</p>
 </div></section>
 
 <section class="sec sec-claro" id="instalacoes"><div class="wrap">

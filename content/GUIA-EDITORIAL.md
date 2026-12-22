@@ -12,9 +12,14 @@ Usado pelo robô semanal para escrever e publicar os artigos do recifelocker.com
 - **Nunca citar preços ou valores.** Falar em "mensalidade" e convidar para orçamento.
 - Fluxo da entrega: entregador toca em "Entregar" no tablet, escolhe o tamanho da porta, informa bloco e unidade, seleciona o morador, o tablet registra foto da encomenda, a porta abre, ele deposita e fecha.
 - Fluxo da retirada: morador recebe notificação **pelo WhatsApp** com **código de 4 dígitos**, toca em "Retirar", digita o código, a porta abre, retira e fecha. (Não mencionar e-mail nem aplicativo como canal de aviso.)
-- Cadastro dos moradores: feito por um sistema de gestão on-line (site de gestão). O administrador, gerente ou síndico inclui e atualiza os dados dos moradores, ou a equipe da AirLocker Recife faz isso pelo condomínio. NÃO mencionar autocadastro no tablet, QR Code de cadastro nem reconhecimento facial.
-- Portas em 4 tamanhos: PP, P, M e G. Armários com 1,90 m de altura.
-- Modelos principais de 9, 12 e 16 portas (o principal tem o tablet); auxiliares de 10 a 17 portas ampliam o sistema; até 5 armários por sistema.
+- Cadastro dos moradores, de dois jeitos: (1) pelo sistema de gestão on-line (site de gestão), onde o administrador, gerente ou síndico inclui e atualiza os dados dos moradores, ou a equipe da AirLocker Recife faz isso pelo condomínio; (2) por autocadastro no tablet do locker, em que o morador escaneia um QR Code com o celular e preenche seus dados. Não mencionar reconhecimento facial.
+- Portas com 35,5 cm de largura e 4 alturas: PP 8,75 cm (envelopes, documentos), P 20 cm, M 42,5 cm, G 87,5 cm. Armários com 1,90 m de altura × 90 cm de largura × 50 cm de profundidade (dupla face: 47 cm de largura).
+- Modelos principais (têm o tablet): 9 portas (6P, 2M, 1G), 12 portas (10P, 2M), 16 portas (8PP, 6P, 2M) e dupla face 7 portas (5PP, 2M; só 47 cm de largura, para corredores e espaços estreitos). Auxiliares (ficam ao lado do principal e usam o tablet dele): 10 portas (6P, 3M, 1G), 13 portas (10P, 3M), 16 portas (16P) e 17 portas (8PP, 6P, 3M). Não citar número máximo de auxiliares; dizer que o sistema é ampliado com auxiliares conforme a necessidade.
+- Retirada 24 horas por dia, 7 dias por semana.
+- Painel de gestão: o síndico/gestor acompanha encomendas recebidas, retiradas e pendentes; cada entrega e retirada fica registrada (com foto) para auditoria; cada usuário acessa só as próprias encomendas.
+- Dados: processos em conformidade com a LGPD, servidores em nuvem certificados, monitoramento contínuo.
+- Material: armários em polímero, de produção própria da AirLocker, resistente à umidade e reciclável; hardware e software próprios.
+- Públicos: condomínios (residenciais e empresariais), empresas, coworkings e universidades.
 - Precisa de espaço coberto, ponto de energia e Wi-Fi do condomínio no local (o locker não usa 4G).
 - Equipe local na Região Metropolitana do Recife. Franquia AirLocker (Recife Locker Ltda).
 - Qualquer outro dado (estatísticas, leis, normas, números de mercado) só entra se for pesquisado na hora, com fonte confiável citada no texto. Nada inventado.

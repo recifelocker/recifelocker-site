@@ -81,7 +81,7 @@ p { margin: 0 0 1em; }
 
 /* Modelos */
 .modelo { text-align: center; }
-.modelo img { height: 260px; width: auto; margin: 0 auto 14px; }
+.modelo img { height: 230px; width: auto; margin: 0 auto 14px; }
 .tag { display: inline-block; background: #efeafd; color: var(--roxo); border-radius: 999px; padding: 4px 12px; font-size: .82rem; font-weight: 800; }
 
 /* Galeria */
