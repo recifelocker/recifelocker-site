@@ -28,7 +28,7 @@ SITE = {
     "whats_link": "https://wa.me/message/V7A2R2MB55IXK1",
     "whats_numero": "",
     # Endereço do App da Web do Google Apps Script (planilha "CRM Leads – AirLocker Recife").
-    "lead_endpoint": "",
+    "lead_endpoint": "https://script.google.com/macros/s/AKfycbyiS1_WCYjapUdiDx7sBeEbKFnMFDCdb97A2Jjm5yjoVyx7F5OT-eQRfDqi0mxNjx73/exec",
 }
 CIDADES = ["Recife", "Jaboatão dos Guararapes", "Olinda", "Paulista", "Camaragibe",
            "Cabo de Santo Agostinho", "Ipojuca", "Abreu e Lima", "São Lourenço da Mata",

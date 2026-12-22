@@ -217,7 +217,7 @@ function enviarLead(ev){
   ev.preventDefault();
   var f=ev.target, b=document.getElementById('f-botao');
   var d=new URLSearchParams(new FormData(f)); d.append('pagina', location.pathname);
-  var url="";
+  var url="https://script.google.com/macros/s/AKfycbyiS1_WCYjapUdiDx7sBeEbKFnMFDCdb97A2Jjm5yjoVyx7F5OT-eQRfDqi0mxNjx73/exec";
   b.disabled=true; b.textContent='Enviando...';
   var fim=function(){ f.hidden=true; document.getElementById('form-ok').hidden=false; };
   if(!url){
