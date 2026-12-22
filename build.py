@@ -54,7 +54,7 @@ FAQ = [
     ("O que o condomínio precisa ter para instalar?",
      "Um espaço coberto para o armário (cerca de 1,90 m de altura), um ponto de energia e Wi-Fi do condomínio no local, que é por onde o locker se conecta."),
     ("Vocês atendem a minha cidade?",
-     "Atendemos condomínios residenciais e empresariais, empresas, coworkings e universidades em toda a Região Metropolitana do Recife: " + ", ".join(CIDADES[:-1]) + " e " + CIDADES[-1] + "."),
+     "Atendemos condomínios residenciais e empresariais, empresas, coworkings e universidades em toda a Região Metropolitana do Recife e cidades vizinhas, num raio de cerca de 100 km a partir do Recife. Se o seu condomínio fica um pouco além disso, fale com a gente: avaliamos cada caso."),
 ]
 
 CARROSSEL_JS = r"""<script>
@@ -279,6 +279,18 @@ def post_cards(posts):
 
 
 # ---------------- Páginas ----------------
+MAPA_URL = "https://www.google.com/maps?q=-8.0476,-34.8770&z={z}&output=embed&hl=pt-BR"
+
+
+def mapa_raio():
+    return f"""<div class="mapa">
+  <iframe class="mapa-g" src="{MAPA_URL.format(z=8)}" title="Mapa do Recife com raio de 100 km" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  <iframe class="mapa-p" src="{MAPA_URL.format(z=7)}" title="Mapa do Recife com raio de 100 km" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  <div class="raio" aria-hidden="true"></div>
+  <span class="raio-legenda">Raio de 100 km a partir do Recife</span>
+</div>"""
+
+
 def page_home(posts):
     body = f"""
 <section class="hero"><div class="wrap">
@@ -386,8 +398,9 @@ def page_home(posts):
 
 <section class="sec"><div class="wrap">
   <span class="kicker">Área de atendimento</span>
-  <h2>Atendemos toda a <span class="d">Região Metropolitana</span> do Recife</h2>
-  <ul class="cidades">{''.join(f'<li>{e(c)}</li>' for c in CIDADES)}</ul>
+  <h2>Atendemos toda a <span class="d">Região Metropolitana do Recife</span> e cidades vizinhas</h2>
+  <p class="lead">Instalamos e damos suporte a armários inteligentes em condomínios e empresas num raio de cerca de 100 km a partir do Recife.</p>
+  {mapa_raio()}
   <p style="margin-top:22px"><a href="/area-de-atendimento/">Ver detalhes da área de atendimento →</a></p>
 </div></section>
 
@@ -412,23 +425,24 @@ def page_home(posts):
 
 
 def page_area():
-    nucleo = CIDADES[:7]
     body = f"""
-<section class="sec"><div class="wrap artigo">
+<section class="sec"><div class="wrap">
   <div class="migalha"><a href="/">Início</a> › Área de atendimento</div>
-  <h1>Área de atendimento: Região Metropolitana do Recife</h1>
-  <p class="lead">A AirLocker Recife instala e dá suporte a armários inteligentes em condomínios residenciais e empresariais dos 15 municípios da Região Metropolitana do Recife.</p>
-  <h2>Municípios atendidos</h2>
-  <ul class="cidades">{''.join(f'<li>{e(c)}</li>' for c in CIDADES)}</ul>
-  <h2>Onde estão a maioria dos nossos atendimentos</h2>
-  <p>A maior concentração de condomínios verticais da região está em {', '.join(nucleo[:-1])} e {nucleo[-1]} — incluindo bairros como Boa Viagem, Pina, Graças, Espinheiro, Casa Forte e Madalena, no Recife; Piedade e Candeias, em Jaboatão; e Porto de Galinhas e Muro Alto, em Ipojuca.</p>
-  <h2>Seu condomínio fica fora da lista?</h2>
-  <p>Fale com a gente mesmo assim. Avaliamos cada caso, e podemos indicar a unidade AirLocker mais próxima.</p>
+  <h1>Atendemos toda a <span class="d">Região Metropolitana do Recife</span> e cidades vizinhas</h1>
+  <p class="lead">A AirLocker Recife instala e dá suporte a armários inteligentes em condomínios residenciais e empresariais, empresas, coworkings e universidades num raio de cerca de 100 km a partir do Recife.</p>
+  {mapa_raio()}
+</div></section>
+
+<section class="sec"><div class="wrap artigo">
+  <h2>Equipe local, perto do seu condomínio</h2>
+  <p>Do Recife ao litoral norte e sul, passando pelas cidades do interior próximo, a nossa equipe faz a implantação, o cadastro inicial e a manutenção sem depender de técnicos de outros estados. Isso significa visita técnica rápida e suporte de quem conhece a região.</p>
+  <h2>Seu condomínio fica fora do raio?</h2>
+  <p>Fale com a gente mesmo assim. Avaliamos cada caso e, se for preciso, indicamos a unidade AirLocker mais próxima.</p>
 </div></section>
 {form_cta()}
 """
-    return layout("Área de atendimento — Região Metropolitana do Recife | AirLocker Recife",
-                  "Armários inteligentes para condomínios em Recife, Jaboatão, Olinda, Paulista, Camaragibe, Cabo, Ipojuca e demais municípios da RMR.",
+    return layout("Área de atendimento — Recife, Região Metropolitana e cidades vizinhas | AirLocker Recife",
+                  "Armários inteligentes para condomínios e empresas em toda a Região Metropolitana do Recife e cidades vizinhas, num raio de 100 km a partir do Recife.",
                   "/area-de-atendimento/", body, jsonld(BUSINESS))
 
 

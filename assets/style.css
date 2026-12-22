@@ -192,3 +192,16 @@ p { margin: 0 0 1em; }
   .sec { padding: 60px 0; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+/* Mapa de atendimento */
+.mapa { position: relative; margin-top: 28px; height: 480px; border-radius: 22px; overflow: hidden; border: 1px solid var(--borda); background: #0f0d18; }
+.mapa iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none; }
+.mapa .mapa-p { display: none; }
+.mapa .raio { position: absolute; left: 50%; top: 50%; width: 331px; height: 331px; transform: translate(-50%, -50%); border: 3px solid #8E4BFF; border-radius: 50%; background: rgba(142, 75, 255, .16); box-shadow: 0 0 40px rgba(142, 75, 255, .45); pointer-events: none; }
+.mapa .raio-legenda { position: absolute; left: 16px; bottom: 16px; background: rgba(7, 6, 12, .85); color: #fff; font-weight: 700; font-size: .9rem; padding: 8px 14px; border-radius: 999px; border: 1px solid #8E4BFF; }
+@media (max-width: 640px) {
+  .mapa { height: 380px; }
+  .mapa .mapa-g { display: none; }
+  .mapa .mapa-p { display: block; }
+  .mapa .raio { width: 166px; height: 166px; }
+}
