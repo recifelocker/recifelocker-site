@@ -65,7 +65,7 @@ p { margin: 0 0 1em; }
 .hero .selos span::before { content: "✓ "; color: var(--turquesa); font-weight: 900; }
 .hero-img { display: flex; justify-content: center; position: relative; }
 .hero-img .brilho { position: absolute; width: 110%; aspect-ratio: 1; border-radius: 50%; top: 50%; left: 50%; transform: translate(-50%,-50%); background: radial-gradient(circle, rgba(159,26,225,.75), rgba(70,42,200,.35) 40%, transparent 68%); filter: blur(14px); }
-.hero-img img { position: relative; max-height: 500px; width: auto; filter: brightness(1.25) drop-shadow(0 30px 50px rgba(0,0,0,.7)) drop-shadow(0 0 1.5px rgba(255,255,255,.55)); }
+.hero-img img.foto { position: relative; width: 100%; max-width: 460px; aspect-ratio: 4/5; object-fit: cover; border-radius: 26px; border: 1px solid #3b3159; box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 0 6px rgba(107,48,211,.12); }
 
 /* Cartões */
 .grade { display: grid; gap: 20px; }
@@ -74,7 +74,11 @@ p { margin: 0 0 1em; }
 .g4 { grid-template-columns: repeat(4, minmax(0,1fr)); }
 .card { background: var(--card); border: 1px solid var(--borda); border-radius: var(--raio); padding: 26px; transition: border-color .2s; }
 .card:hover { border-color: #3b3159; }
-.card .ico { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: rgba(142,75,255,.12); border: 1px solid rgba(142,75,255,.35); color: var(--destaque); font-weight: 900; font-size: 1.15rem; margin-bottom: 16px; }
+.card .ico { --c: var(--destaque); width: 50px; height: 50px; border-radius: 14px; display: grid; place-items: center; background: color-mix(in srgb, var(--c) 14%, transparent); border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); color: var(--c); font-weight: 900; font-size: 1.15rem; margin-bottom: 16px; }
+.card .ico svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.cadastro { border-color: #3b3159; background: linear-gradient(135deg, rgba(107,48,211,.16), transparent 60%), var(--card); }
+.cadastro p { color: #D6D3E3; }
+.cadastro strong { color: var(--branco); }
 .card p { color: var(--texto-suave); margin: 0; }
 
 /* Passo a passo */
@@ -151,12 +155,12 @@ p { margin: 0 0 1em; }
 .rodape .base { grid-column: 1 / -1; border-top: 1px solid var(--borda); padding-top: 18px; font-size: .82rem; }
 
 /* WhatsApp flutuante */
-.whats-flutuante { position: fixed; right: 18px; bottom: 18px; z-index: 30; width: 58px; height: 58px; border-radius: 50%; background: #25D366; display: grid; place-items: center; box-shadow: 0 8px 24px rgba(0,0,0,.5); }
-.whats-flutuante svg { width: 30px; height: 30px; fill: #fff; }
+.whats-flutuante { position: fixed; right: 20px; bottom: 20px; z-index: 30; width: 74px; height: 74px; border-radius: 50%; background: #25D366; display: grid; place-items: center; box-shadow: 0 8px 24px rgba(0,0,0,.5); }
+.whats-flutuante svg { width: 40px; height: 40px; fill: #fff; }
 
 @media (max-width: 900px) {
   .hero .wrap, .cta { grid-template-columns: 1fr; }
-  .hero-img img { max-height: 340px; }
+  .hero-img img.foto { max-width: 360px; }
   .g3, .g4, .posts { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .galeria { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .rodape .wrap { grid-template-columns: 1fr; }
