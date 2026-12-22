@@ -9,7 +9,7 @@ Usado pelo robô semanal para escrever e publicar os artigos do recifelocker.com
 
 ## Fatos que podem ser afirmados sobre o serviço
 - Armários inteligentes (lockers) em **locação mensal**; o condomínio não compra o equipamento.
-- A mensalidade inclui manutenção e seguro do equipamento, além do sistema de gestão.
+- A mensalidade inclui manutenção e o sistema de gestão. NÃO existe seguro do equipamento: nunca dizer "seguro incluso". (O sistema é seguro, no sentido de segurança e rastreabilidade.)
 - **Nunca citar preços ou valores.** Falar em "mensalidade" e convidar para orçamento.
 - Fluxo da entrega: entregador toca em "Entregar" no tablet, escolhe o tamanho da porta, informa bloco e unidade, seleciona o morador, o tablet registra foto da encomenda, a porta abre, ele deposita e fecha.
 - Fluxo da retirada: morador recebe notificação **pelo WhatsApp** com **código de 4 dígitos**, toca em "Retirar", digita o código, a porta abre, retira e fecha. (Não mencionar e-mail nem aplicativo como canal de aviso.)
