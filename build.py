@@ -121,7 +121,6 @@ def layout(title, description, path, body, extra_head=""):
       <h3>Contato</h3>
       <ul>
         <li><a href="{SITE['whats_link']}" target="_blank" rel="noopener">WhatsApp comercial</a></li>
-        <li><a href="mailto:{SITE['email']}">{SITE['email']}</a></li>
         <li>Região Metropolitana do Recife – PE</li>
       </ul>
     </div>
@@ -143,7 +142,6 @@ BUSINESS = {
     "name": SITE["nome"],
     "legalName": SITE["razao"],
     "url": SITE["url"],
-    "email": SITE["email"],
     "image": SITE["url"] + "/assets/img/locker12.webp",
     "logo": SITE["url"] + "/assets/img/logo-airlocker-recife.png",
     "description": "Locação de armários inteligentes (smart lockers) para condomínios, empresas, coworkings e universidades na Região Metropolitana do Recife.",
@@ -247,7 +245,7 @@ def page_home(posts):
       <a class="btn btn-whats" href="#contato">Quero uma proposta</a>
       <a class="btn btn-borda" href="#como-funciona">Ver como funciona</a>
     </div>
-    <div class="selos"><span>Locação mensal, sem compra</span><span>Aviso pelo WhatsApp</span><span>Retirada 24 horas</span><span>Equipe local</span></div>
+    <div class="selos"><span>Locação mensal, sem compra</span><span>Sistema de gestão</span><span>Manutenção inclusa</span><span>Seguro incluso</span><span>Aviso pelo WhatsApp</span><span>Retirada 24 horas</span><span>Equipe local</span></div>
   </div>
   <div class="hero-img"><div class="brilho"></div><img class="render" src="/assets/img/locker12.webp" alt="Armário inteligente AirLocker de 12 portas com tablet" width="520" height="975" fetchpriority="high"></div>
 </div></section>
@@ -450,7 +448,7 @@ def page_privacidade():
   <h2>Como usamos</h2>
   <p>Usamos esses dados apenas para responder ao seu contato e elaborar a proposta. Não vendemos nem compartilhamos seus dados com terceiros para fins de marketing.</p>
   <h2>Seus direitos (LGPD)</h2>
-  <p>Você pode pedir a qualquer momento o acesso, a correção ou a exclusão dos seus dados pelo e-mail <a href="mailto:{SITE['email']}">{SITE['email']}</a>.</p>
+  <p>Você pode pedir a qualquer momento o acesso, a correção ou a exclusão dos seus dados pelo nosso <a href="{SITE['whats_link']}" target="_blank" rel="noopener">WhatsApp comercial</a>.</p>
 </div></section>
 """
     return layout("Política de privacidade | AirLocker Recife", "Como a AirLocker Recife trata os dados enviados pelo site.", "/politica-de-privacidade/", body)

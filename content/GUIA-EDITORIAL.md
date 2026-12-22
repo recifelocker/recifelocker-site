@@ -9,6 +9,7 @@ Usado pelo robô semanal para escrever e publicar os artigos do recifelocker.com
 
 ## Fatos que podem ser afirmados sobre o serviço
 - Armários inteligentes (lockers) em **locação mensal**; o condomínio não compra o equipamento.
+- A mensalidade inclui manutenção e seguro do equipamento, além do sistema de gestão.
 - **Nunca citar preços ou valores.** Falar em "mensalidade" e convidar para orçamento.
 - Fluxo da entrega: entregador toca em "Entregar" no tablet, escolhe o tamanho da porta, informa bloco e unidade, seleciona o morador, o tablet registra foto da encomenda, a porta abre, ele deposita e fecha.
 - Fluxo da retirada: morador recebe notificação **pelo WhatsApp** com **código de 4 dígitos**, toca em "Retirar", digita o código, a porta abre, retira e fecha. (Não mencionar e-mail nem aplicativo como canal de aviso.)
@@ -21,7 +22,7 @@ Usado pelo robô semanal para escrever e publicar os artigos do recifelocker.com
 - Material: armários em polímero, de produção própria da AirLocker, resistente à umidade e reciclável; hardware e software próprios.
 - Públicos: condomínios (residenciais e empresariais), empresas, coworkings e universidades.
 - Precisa de espaço coberto, ponto de energia e Wi-Fi do condomínio no local (o locker não usa 4G).
-- Equipe local na Região Metropolitana do Recife. Franquia AirLocker (Recife Locker Ltda).
+- Equipe local na Região Metropolitana do Recife. Franquia AirLocker (Recife Locker Ltda). Contato só pelo WhatsApp comercial (não divulgar e-mail).
 - Qualquer outro dado (estatísticas, leis, normas, números de mercado) só entra se for pesquisado na hora, com fonte confiável citada no texto. Nada inventado.
 
 ## Regras de qualidade (para o Google e para o leitor)
