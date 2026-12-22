@@ -27,6 +27,8 @@ SITE = {
     # o formulário abre o WhatsApp já com a mensagem escrita.
     "whats_link": "https://wa.me/message/V7A2R2MB55IXK1",
     "whats_numero": "",
+    # Endereço do App da Web do Google Apps Script (planilha "CRM Leads – AirLocker Recife").
+    "lead_endpoint": "",
 }
 CIDADES = ["Recife", "Jaboatão dos Guararapes", "Olinda", "Paulista", "Camaragibe",
            "Cabo de Santo Agostinho", "Ipojuca", "Abreu e Lima", "São Lourenço da Mata",
@@ -149,7 +151,7 @@ BUSINESS = {
 }
 
 
-def form_cta(titulo="Peça uma proposta para o seu condomínio", texto="Conte rapidinho sobre o condomínio e a gente responde pelo WhatsApp com a melhor configuração de armários."):
+def form_cta(titulo="Peça uma proposta para o seu condomínio", texto="Conte rapidinho sobre o condomínio ou a empresa. A nossa equipe entra em contato pelo WhatsApp com a configuração ideal de armários."):
     opts = "".join(f"<option>{e(c)}</option>" for c in CIDADES)
     return f"""
 <section class="sec" id="contato"><div class="wrap">
@@ -160,26 +162,42 @@ def form_cta(titulo="Peça uma proposta para o seu condomínio", texto="Conte ra
       <p>{e(texto)}</p>
       <a class="btn btn-borda" href="{SITE['whats_link']}" target="_blank" rel="noopener">Prefiro chamar direto no WhatsApp</a>
     </div>
-    <form class="form" onsubmit="return enviarWhats(event)">
-      <label>Seu nome<input name="nome" required autocomplete="name"></label>
-      <label>Nome do condomínio<input name="condominio" required></label>
-      <label>Cidade<select name="cidade">{opts}<option>Outra</option></select></label>
-      <label>Nº aproximado de unidades<input name="unidades" inputmode="numeric"></label>
-      <label>Você é<select name="perfil"><option>Síndico(a)</option><option>Administradora</option><option>Conselheiro(a)</option><option>Morador(a)</option><option>Construtora</option></select></label>
-      <button class="btn btn-whats" type="submit">Enviar pelo WhatsApp</button>
+    <form class="form" id="form-orcamento" onsubmit="return enviarLead(event)">
+      <label>Seu nome<input id="f-nome" name="nome" required autocomplete="name"></label>
+      <label>WhatsApp para contato<input id="f-whatsapp" name="whatsapp" required type="tel" inputmode="tel" autocomplete="tel" placeholder="(81) 9 0000-0000"></label>
+      <label>Condomínio ou empresa<input id="f-condominio" name="condominio" required></label>
+      <label>Cidade<select id="f-cidade" name="cidade">{opts}<option>Outra</option></select></label>
+      <label>Nº aproximado de unidades<input id="f-unidades" name="unidades" inputmode="numeric"></label>
+      <label>Você é<select id="f-perfil" name="perfil"><option>Síndico(a)</option><option>Administradora</option><option>Gerente predial</option><option>Conselheiro(a)</option><option>Morador(a)</option><option>Empresa</option><option>Construtora</option></select></label>
+      <input name="site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+      <button class="btn btn-whats" type="submit" id="f-botao">Solicitar meu orçamento</button>
+      <p class="aviso-lgpd">Ao enviar, você autoriza a AirLocker Recife a entrar em contato sobre o orçamento. Veja a <a href="/politica-de-privacidade/">política de privacidade</a>.</p>
     </form>
+    <div class="form form-ok" id="form-ok" hidden>
+      <h3>Pedido recebido!</h3>
+      <p>Obrigado. Nossa equipe vai falar com você pelo WhatsApp em breve, em horário comercial.</p>
+      <a class="btn btn-borda" href="{SITE['whats_link']}" target="_blank" rel="noopener">Quero adiantar a conversa no WhatsApp</a>
+    </div>
   </div>
 </div></section>
 <script>
-function enviarWhats(ev){{
+function enviarLead(ev){{
   ev.preventDefault();
-  var f=ev.target, t="Olá! Quero uma proposta de armário inteligente AirLocker.%0A"+
-   "Nome: "+encodeURIComponent(f.nome.value)+"%0ACondomínio: "+encodeURIComponent(f.condominio.value)+
-   "%0ACidade: "+encodeURIComponent(f.cidade.value)+"%0AUnidades: "+encodeURIComponent(f.unidades.value)+
-   "%0ASou: "+encodeURIComponent(f.perfil.value);
-  var n="{SITE['whats_numero']}";
-  window.open(n ? "https://wa.me/"+n+"?text="+t : "{SITE['whats_link']}", "_blank");
+  var f=ev.target, b=document.getElementById('f-botao');
+  var d=new URLSearchParams(new FormData(f)); d.append('pagina', location.pathname);
+  var url="{SITE['lead_endpoint']}";
+  b.disabled=true; b.textContent='Enviando...';
+  var fim=function(){{ f.hidden=true; document.getElementById('form-ok').hidden=false; }};
+  if(!url){{ fim(); return false; }}
+  fetch(url,{{method:'POST',mode:'no-cors',body:d}}).then(fim).catch(function(){{
+    b.disabled=false; b.textContent='Solicitar meu orçamento';
+    alertaErro();
+  }});
   return false;
+}}
+function alertaErro(){{
+  var p=document.querySelector('.aviso-lgpd');
+  p.innerHTML='Não conseguimos enviar agora. Por favor, chame a gente direto no <a href="{SITE['whats_link']}" target="_blank" rel="noopener">WhatsApp</a>.';
 }}
 </script>"""
 
@@ -444,9 +462,9 @@ def page_privacidade():
   <h1>Política de privacidade</h1>
   <p>Este site é mantido pela {SITE['razao']}, franquia AirLocker na Região Metropolitana do Recife.</p>
   <h2>Quais dados coletamos</h2>
-  <p>O site não usa formulários que gravem seus dados em servidores próprios. Ao pedir uma proposta, as informações que você preenche (nome, condomínio, cidade, número de unidades e perfil) são enviadas por você diretamente para o nosso WhatsApp comercial.</p>
+  <p>Ao pedir um orçamento, coletamos os dados que você preenche no formulário: nome, WhatsApp, condomínio ou empresa, cidade, número aproximado de unidades e perfil.</p>
   <h2>Como usamos</h2>
-  <p>Usamos esses dados apenas para responder ao seu contato e elaborar a proposta. Não vendemos nem compartilhamos seus dados com terceiros para fins de marketing.</p>
+  <p>Esses dados ficam guardados em um controle interno de acesso restrito da AirLocker Recife e são usados apenas para responder ao seu pedido e elaborar a proposta. Não vendemos nem compartilhamos seus dados com terceiros para fins de marketing.</p>
   <h2>Seus direitos (LGPD)</h2>
   <p>Você pode pedir a qualquer momento o acesso, a correção ou a exclusão dos seus dados pelo nosso <a href="{SITE['whats_link']}" target="_blank" rel="noopener">WhatsApp comercial</a>.</p>
 </div></section>

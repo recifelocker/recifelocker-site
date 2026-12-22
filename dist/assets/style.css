@@ -120,6 +120,11 @@ p { margin: 0 0 1em; }
 .form input, .form select { font: inherit; font-size: 16px; padding: 12px 14px; border: 1px solid var(--borda); border-radius: 10px; background: var(--preto); color: var(--texto); }
 .form input:focus, .form select:focus { outline: 2px solid var(--destaque); outline-offset: 1px; }
 .form .btn { justify-content: center; }
+.form .btn:disabled { opacity: .6; cursor: wait; }
+.aviso-lgpd { font-size: .78rem; color: var(--texto-suave); margin: 2px 0 0; }
+.form-ok { align-content: center; text-align: center; min-height: 320px; }
+.form-ok p { color: var(--texto-suave); }
+.form[hidden] { display: none; }
 
 /* Blog */
 .posts { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 20px; }

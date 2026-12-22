@@ -48,29 +48,45 @@
     <div>
       <span class="kicker">Orçamento sem compromisso</span>
       <h2>Peça uma proposta para o seu condomínio</h2>
-      <p>Conte rapidinho sobre o condomínio e a gente responde pelo WhatsApp com a melhor configuração de armários.</p>
+      <p>Conte rapidinho sobre o condomínio ou a empresa. A nossa equipe entra em contato pelo WhatsApp com a configuração ideal de armários.</p>
       <a class="btn btn-borda" href="https://wa.me/message/V7A2R2MB55IXK1" target="_blank" rel="noopener">Prefiro chamar direto no WhatsApp</a>
     </div>
-    <form class="form" onsubmit="return enviarWhats(event)">
-      <label>Seu nome<input name="nome" required autocomplete="name"></label>
-      <label>Nome do condomínio<input name="condominio" required></label>
-      <label>Cidade<select name="cidade"><option>Recife</option><option>Jaboatão dos Guararapes</option><option>Olinda</option><option>Paulista</option><option>Camaragibe</option><option>Cabo de Santo Agostinho</option><option>Ipojuca</option><option>Abreu e Lima</option><option>São Lourenço da Mata</option><option>Igarassu</option><option>Moreno</option><option>Itapissuma</option><option>Ilha de Itamaracá</option><option>Araçoiaba</option><option>Goiana</option><option>Outra</option></select></label>
-      <label>Nº aproximado de unidades<input name="unidades" inputmode="numeric"></label>
-      <label>Você é<select name="perfil"><option>Síndico(a)</option><option>Administradora</option><option>Conselheiro(a)</option><option>Morador(a)</option><option>Construtora</option></select></label>
-      <button class="btn btn-whats" type="submit">Enviar pelo WhatsApp</button>
+    <form class="form" id="form-orcamento" onsubmit="return enviarLead(event)">
+      <label>Seu nome<input id="f-nome" name="nome" required autocomplete="name"></label>
+      <label>WhatsApp para contato<input id="f-whatsapp" name="whatsapp" required type="tel" inputmode="tel" autocomplete="tel" placeholder="(81) 9 0000-0000"></label>
+      <label>Condomínio ou empresa<input id="f-condominio" name="condominio" required></label>
+      <label>Cidade<select id="f-cidade" name="cidade"><option>Recife</option><option>Jaboatão dos Guararapes</option><option>Olinda</option><option>Paulista</option><option>Camaragibe</option><option>Cabo de Santo Agostinho</option><option>Ipojuca</option><option>Abreu e Lima</option><option>São Lourenço da Mata</option><option>Igarassu</option><option>Moreno</option><option>Itapissuma</option><option>Ilha de Itamaracá</option><option>Araçoiaba</option><option>Goiana</option><option>Outra</option></select></label>
+      <label>Nº aproximado de unidades<input id="f-unidades" name="unidades" inputmode="numeric"></label>
+      <label>Você é<select id="f-perfil" name="perfil"><option>Síndico(a)</option><option>Administradora</option><option>Gerente predial</option><option>Conselheiro(a)</option><option>Morador(a)</option><option>Empresa</option><option>Construtora</option></select></label>
+      <input name="site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+      <button class="btn btn-whats" type="submit" id="f-botao">Solicitar meu orçamento</button>
+      <p class="aviso-lgpd">Ao enviar, você autoriza a AirLocker Recife a entrar em contato sobre o orçamento. Veja a <a href="/politica-de-privacidade/">política de privacidade</a>.</p>
     </form>
+    <div class="form form-ok" id="form-ok" hidden>
+      <h3>Pedido recebido!</h3>
+      <p>Obrigado. Nossa equipe vai falar com você pelo WhatsApp em breve, em horário comercial.</p>
+      <a class="btn btn-borda" href="https://wa.me/message/V7A2R2MB55IXK1" target="_blank" rel="noopener">Quero adiantar a conversa no WhatsApp</a>
+    </div>
   </div>
 </div></section>
 <script>
-function enviarWhats(ev){
+function enviarLead(ev){
   ev.preventDefault();
-  var f=ev.target, t="Olá! Quero uma proposta de armário inteligente AirLocker.%0A"+
-   "Nome: "+encodeURIComponent(f.nome.value)+"%0ACondomínio: "+encodeURIComponent(f.condominio.value)+
-   "%0ACidade: "+encodeURIComponent(f.cidade.value)+"%0AUnidades: "+encodeURIComponent(f.unidades.value)+
-   "%0ASou: "+encodeURIComponent(f.perfil.value);
-  var n="";
-  window.open(n ? "https://wa.me/"+n+"?text="+t : "https://wa.me/message/V7A2R2MB55IXK1", "_blank");
+  var f=ev.target, b=document.getElementById('f-botao');
+  var d=new URLSearchParams(new FormData(f)); d.append('pagina', location.pathname);
+  var url="";
+  b.disabled=true; b.textContent='Enviando...';
+  var fim=function(){ f.hidden=true; document.getElementById('form-ok').hidden=false; };
+  if(!url){ fim(); return false; }
+  fetch(url,{method:'POST',mode:'no-cors',body:d}).then(fim).catch(function(){
+    b.disabled=false; b.textContent='Solicitar meu orçamento';
+    alertaErro();
+  });
   return false;
+}
+function alertaErro(){
+  var p=document.querySelector('.aviso-lgpd');
+  p.innerHTML='Não conseguimos enviar agora. Por favor, chame a gente direto no <a href="https://wa.me/message/V7A2R2MB55IXK1" target="_blank" rel="noopener">WhatsApp</a>.';
 }
 </script>
 
