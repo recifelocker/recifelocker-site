@@ -13,8 +13,7 @@
 
 const EMAIL_AVISO = 'gabriel@magnustelecom.com.br';
 const COLUNAS = ['Data/hora', 'Nome', 'WhatsApp', 'Condomínio/Empresa', 'Cidade', 'Nº de unidades',
-                 'Perfil', 'Página de origem', 'Status'];
-const STATUS = ['Novo', 'Em contato', 'Visita agendada', 'Proposta enviada', 'Fechado', 'Perdido'];
+                 'Perfil', 'Página de origem'];
 
 function doPost(e) {
   const p = (e && e.parameter) || {};
@@ -26,7 +25,7 @@ function doPost(e) {
     return /^[=+\-@]/.test(v) ? "'" + v : v;
   };
   const linha = [new Date(), limpa(p.nome), limpa(p.whatsapp), limpa(p.condominio), limpa(p.cidade),
-                 limpa(p.unidades), limpa(p.perfil), limpa(p.pagina), 'Novo'];
+                 limpa(p.unidades), limpa(p.perfil), 'Site'];
 
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
@@ -42,7 +41,7 @@ function doPost(e) {
       '<p><b>Nome:</b> ' + esc(p.nome) + '<br><b>WhatsApp:</b> <a href="' + linkWhats + '">' + esc(p.whatsapp) + '</a>' +
       '<br><b>Condomínio/empresa:</b> ' + esc(p.condominio) + '<br><b>Cidade:</b> ' + esc(p.cidade) +
       '<br><b>Unidades:</b> ' + esc(p.unidades) + '<br><b>Perfil:</b> ' + esc(p.perfil) +
-      '<br><b>Página:</b> ' + esc(p.pagina) + '</p>' +
+      '<br><b>Origem:</b> Site</p>' +
       '<p><a href="' + SpreadsheetApp.getActive().getUrl() + '">Abrir o CRM de leads</a></p>'
   });
   return resposta({ ok: true });
@@ -59,14 +58,9 @@ function configurar() {
   sh.setFrozenRows(1);
   sh.getRange(1, 1, 1, COLUNAS.length).setFontWeight('bold').setBackground('#462AC8').setFontColor('#FFFFFF');
   sh.getRange('A:A').setNumberFormat('dd/MM/yyyy HH:mm');
-  const regra = SpreadsheetApp.newDataValidation().requireValueInList(STATUS, true).build();
-  sh.getRange('I2:I1000').setDataValidation(regra);
-  const cores = { 'Novo': '#E8E2FF', 'Em contato': '#FFF4C2', 'Visita agendada': '#D6F5F2',
-                  'Proposta enviada': '#FFE0F0', 'Fechado': '#D9F7D9', 'Perdido': '#EEEEEE' };
-  const regras = Object.keys(cores).map(s => SpreadsheetApp.newConditionalFormatRule()
-      .whenTextEqualTo(s).setBackground(cores[s]).setRanges([sh.getRange('I2:I1000')]).build());
-  sh.setConditionalFormatRules(regras);
-  [140, 160, 130, 200, 150, 110, 130, 220, 140].forEach((w, i) => sh.setColumnWidth(i + 1, w));
+  sh.getRange(2, 1, sh.getMaxRows() - 1, COLUNAS.length).clearDataValidations();
+  sh.setConditionalFormatRules([]);
+  [140, 160, 130, 200, 150, 110, 130, 140].forEach((w, i) => sh.setColumnWidth(i + 1, w));
 }
 
 function planilha() { return SpreadsheetApp.getActive().getSheets()[0]; }
