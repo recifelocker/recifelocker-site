@@ -295,21 +295,34 @@ def page_home(posts):
   <p style="margin-top:18px;color:var(--texto-suave)">Armários auxiliares de 10 a 17 portas podem ser somados ao principal. A gente indica a combinação certa pelo número de unidades e pelo volume de entregas do condomínio.</p>
 </div></section>
 
-<section class="sec sec-claro"><div class="wrap">
+<section class="sec sec-claro" id="instalacoes"><div class="wrap">
+  <span class="kicker">Instalações reais</span>
+  <h2>Armários AirLocker instalados</h2>
+  <p class="lead">Do hall de entrada à área de serviço: o sistema se adapta ao espaço disponível, com armários lado a lado, em “L” ou em módulos separados.</p>
+  <div class="galeria">
+    <figure class="g-larga"><img src="/assets/img/instalacao-condominio-1.webp" alt="Conjunto de armários inteligentes AirLocker instalado no hall de um condomínio" width="1100" height="825" loading="lazy"><figcaption>Conjunto com armário principal e auxiliares no hall do condomínio</figcaption></figure>
+    <figure><img src="/assets/img/instalacao-condominio-2.webp" alt="Armários inteligentes AirLocker instalados em formato de L no térreo de um condomínio" width="825" height="1100" loading="lazy"><figcaption>Instalação em “L”, aproveitando o canto</figcaption></figure>
+    <figure><img src="/assets/img/principal-e-auxiliar.webp" alt="Armário principal AirLocker com tablet ao lado de um armário auxiliar" width="480" height="640" loading="lazy"><figcaption>Armário principal (com tablet) e auxiliar</figcaption></figure>
+    <figure><img src="/assets/img/instalacao-empresa-1.webp" alt="Armário inteligente AirLocker instalado em corredor de empresa" width="694" height="1100" loading="lazy"><figcaption>Também para empresas e espaços comerciais</figcaption></figure>
+    <figure><img src="/assets/img/instalacao-empresa-2.webp" alt="Armário inteligente AirLocker com tablet ligado" width="685" height="1100" loading="lazy"><figcaption>Tela do tablet pronta para entrega e retirada</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
   <span class="kicker">Área de atendimento</span>
   <h2>Atendemos toda a Região Metropolitana do Recife</h2>
   <ul class="cidades">{''.join(f'<li>{e(c)}</li>' for c in CIDADES)}</ul>
   <p style="margin-top:22px"><a href="/area-de-atendimento/">Ver detalhes da área de atendimento →</a></p>
 </div></section>
 
-<section class="sec"><div class="wrap">
+<section class="sec sec-claro"><div class="wrap">
   <span class="kicker">Blog</span>
   <h2>Dúvidas de síndicos e moradores</h2>
   {post_cards(posts[:3])}
   {'<p style="margin-top:22px"><a href="/blog/">Ver todos os artigos →</a></p>' if posts else ''}
 </div></section>
 
-<section class="sec sec-claro"><div class="wrap">
+<section class="sec"><div class="wrap">
   <span class="kicker">Perguntas frequentes</span>
   <h2>O que os condomínios mais perguntam</h2>
   {faq_html(FAQ[:5])}
