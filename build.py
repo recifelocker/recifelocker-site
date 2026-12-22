@@ -39,8 +39,8 @@ FAQ = [
      "Assim que o entregador deposita a encomenda, o morador recebe uma notificação pelo WhatsApp com um código de 4 dígitos. Ele digita o código no tablet do locker e a porta abre."),
     ("O armário recebe entregas do iFood e de aplicativos?",
      "O locker recebe qualquer encomenda que caiba nas portas: compras online, documentos, pacotes de marketplace e entregas de aplicativos. O entregador escolhe o tamanho de porta adequado direto na tela."),
-    ("Como o morador se cadastra?",
-     "O cadastro é feito no próprio tablet do locker: o morador toca em “Autocadastro”, escaneia o QR Code com o celular, preenche bloco, unidade e nome e faz o reconhecimento facial."),
+    ("Como os moradores são cadastrados?",
+     "O cadastro é feito por um sistema de gestão on-line. O síndico, o gerente ou a administradora pode incluir e atualizar os dados dos moradores a qualquer momento, ou a equipe da AirLocker Recife faz isso pelo condomínio."),
     ("Quais tamanhos de porta existem?",
      "As portas têm quatro tamanhos — PP, P, M e G — para envelopes, caixas pequenas, médias e grandes. A combinação de portas varia conforme o modelo escolhido."),
     ("E se o condomínio precisar de mais portas depois?",
@@ -280,7 +280,7 @@ def page_home(posts):
       <li>Retira a encomenda e <strong>fecha a porta</strong>.</li>
     </ol></div>
   </div>
-  <p style="margin-top:22px;color:var(--texto-suave)">O cadastro dos moradores é feito no próprio tablet: autocadastro com QR Code e reconhecimento facial.</p>
+  <p style="margin-top:22px;color:var(--texto-suave)">O cadastro dos moradores é feito por um sistema de gestão on-line: o síndico, o gerente ou a administradora atualiza os dados, ou a equipe da AirLocker Recife faz isso pelo condomínio.</p>
 </div></section>
 
 <section class="sec" id="modelos"><div class="wrap">
