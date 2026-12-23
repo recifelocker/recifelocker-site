@@ -26,7 +26,7 @@ SITE = {
     # Link do WhatsApp comercial. Se WHATS_NUMERO for preenchido (ex.: 5581999999999),
     # o formulário abre o WhatsApp já com a mensagem escrita.
     "whats_link": "https://wa.me/message/V7A2R2MB55IXK1",
-    "whats_numero": "",
+    "whats_numero": "5581982325324",
     # Endereço do App da Web do Google Apps Script (planilha "CRM Leads – AirLocker Recife").
     "lead_endpoint": "https://script.google.com/macros/s/AKfycbyiS1_WCYjapUdiDx7sBeEbKFnMFDCdb97A2Jjm5yjoVyx7F5OT-eQRfDqi0mxNjx73/exec",
 }
