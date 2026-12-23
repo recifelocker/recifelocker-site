@@ -205,3 +205,8 @@ p { margin: 0 0 1em; }
   .mapa .mapa-p { display: block; }
   .mapa .raio { width: 166px; height: 166px; }
 }
+
+/* Títulos de seção centralizados */
+.sec > .wrap > .kicker, .sec > .wrap > h2, .sec > .wrap > .lead { text-align: center; margin-left: auto; margin-right: auto; }
+.sec > .wrap > h2 { max-width: 900px; }
+.sec > .wrap > .lead { max-width: 760px; }
