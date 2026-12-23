@@ -125,7 +125,7 @@ def layout(title, description, path, body, extra_head=""):
       <a href="/area-de-atendimento/">Área de atendimento</a>
       <a href="/perguntas-frequentes/">Dúvidas</a>
       <a href="/blog/">Blog</a>
-      <a class="btn btn-whats" href="{wa('Olá! Vim pelo site da AirLocker Recife e quero saber mais sobre o armário inteligente.')}" target="_blank" rel="noopener">Falar no WhatsApp</a>
+      <a class="btn btn-whats" href="{wa('Olá! Vim pelo site da AirLocker Recife.')}" target="_blank" rel="noopener">Falar no WhatsApp</a>
     </nav>
   </div>
 </header>
@@ -158,7 +158,7 @@ def layout(title, description, path, body, extra_head=""):
     <div class="base">© {datetime.date.today().year} {SITE['razao']} · Franquia AirLocker</div>
   </div>
 </footer>
-<a class="whats-flutuante" href="{wa('Olá! Vim pelo site da AirLocker Recife e quero tirar uma dúvida sobre o armário inteligente.')}" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">{WHATS_SVG}</a>
+<a class="whats-flutuante" href="{wa('Olá! Vim pelo site da AirLocker Recife.')}" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">{WHATS_SVG}</a>
 </body>
 </html>"""
 
@@ -189,7 +189,7 @@ def form_cta(titulo="Peça uma proposta para o seu condomínio", texto="Conte ra
       <span class="kicker">Orçamento sem compromisso</span>
       <h2>{e(titulo)}</h2>
       <p>{e(texto)}</p>
-      <a class="btn btn-borda" href="{wa('Olá! Vim pelo site da AirLocker Recife e quero um orçamento de armário inteligente para o meu condomínio.')}" target="_blank" rel="noopener">Prefiro chamar direto no WhatsApp</a>
+      <a class="btn btn-borda" href="{wa('Olá! Vim pelo site da AirLocker Recife.')}" target="_blank" rel="noopener">Prefiro chamar direto no WhatsApp</a>
     </div>
     <form class="form" id="form-orcamento" onsubmit="return enviarLead(event)">
       <label>Seu nome<input id="f-nome" name="nome" required autocomplete="name"></label>
@@ -205,7 +205,7 @@ def form_cta(titulo="Peça uma proposta para o seu condomínio", texto="Conte ra
     <div class="form form-ok" id="form-ok" hidden>
       <h3>Pedido recebido!</h3>
       <p>Obrigado. Nossa equipe vai falar com você pelo WhatsApp em breve, em horário comercial.</p>
-      <a class="btn btn-borda" href="{wa('Olá! Acabei de pedir um orçamento pelo site da AirLocker Recife e quero adiantar a conversa.')}" target="_blank" rel="noopener">Quero adiantar a conversa no WhatsApp</a>
+      <a class="btn btn-borda" href="{wa('Olá! Vim pelo site da AirLocker Recife.')}" target="_blank" rel="noopener">Quero adiantar a conversa no WhatsApp</a>
     </div>
   </div>
 </div></section>
@@ -231,7 +231,7 @@ function enviarLead(ev){{
 }}
 function alertaErro(){{
   var p=document.querySelector('.aviso-lgpd');
-  p.innerHTML='Não conseguimos enviar agora. Por favor, chame a gente direto no <a href="{wa('Olá! Tentei pedir um orçamento pelo site da AirLocker Recife, mas não consegui enviar.')}" target="_blank" rel="noopener">WhatsApp</a>.';
+  p.innerHTML='Não conseguimos enviar agora. Por favor, chame a gente direto no <a href="{wa('Olá! Vim pelo site da AirLocker Recife.')}" target="_blank" rel="noopener">WhatsApp</a>.';
 }}
 </script>"""
 
@@ -495,7 +495,7 @@ def page_post(p, posts):
   <div class="caixa-cta">
     <h2>Quer um armário inteligente no seu condomínio?</h2>
     <p>A AirLocker Recife atende toda a Região Metropolitana do Recife, em regime de locação mensal. Fale com a gente e receba uma proposta.</p>
-    <a class="btn btn-whats" href="{wa('Olá! Li o artigo “' + p['title'] + '” no site da AirLocker Recife e quero uma proposta para o meu condomínio.')}" target="_blank" rel="noopener">Pedir proposta pelo WhatsApp</a>
+    <a class="btn btn-whats" href="{wa('Olá! Vim pelo site da AirLocker Recife.')}" target="_blank" rel="noopener">Pedir proposta pelo WhatsApp</a>
   </div>
 </article>
 {('<div style="max-width:760px;margin:48px auto 0"><h2>Leia também</h2>' + post_cards(outros) + '</div>') if outros else ''}
@@ -514,7 +514,7 @@ def page_privacidade():
   <h2>Como usamos</h2>
   <p>Esses dados ficam guardados em um controle interno de acesso restrito da AirLocker Recife e são usados apenas para responder ao seu pedido e elaborar a proposta. Não vendemos nem compartilhamos seus dados com terceiros para fins de marketing.</p>
   <h2>Seus direitos (LGPD)</h2>
-  <p>Você pode pedir a qualquer momento o acesso, a correção ou a exclusão dos seus dados pelo nosso <a href="{wa('Olá! Quero falar sobre os meus dados pessoais (LGPD) no site da AirLocker Recife.')}" target="_blank" rel="noopener">WhatsApp comercial</a>.</p>
+  <p>Você pode pedir a qualquer momento o acesso, a correção ou a exclusão dos seus dados pelo nosso <a href="{wa('Olá! Vim pelo site da AirLocker Recife.')}" target="_blank" rel="noopener">WhatsApp comercial</a>.</p>
 </div></section>
 """
     return layout("Política de privacidade | AirLocker Recife", "Como a AirLocker Recife trata os dados enviados pelo site.", "/politica-de-privacidade/", body)
