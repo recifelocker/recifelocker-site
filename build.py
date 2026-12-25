@@ -30,9 +30,9 @@ SITE = {
     # Endereço do App da Web do Google Apps Script (planilha "CRM Leads – AirLocker Recife").
     # Medição dos anúncios (preencher quando as contas forem criadas):
     # Google Ads: ID "AW-XXXXXXXXX" e rótulos das conversões (formulário e clique no WhatsApp).
-    "gads_id": "",
-    "gads_rotulo_form": "",
-    "gads_rotulo_whats": "",
+    "gads_id": "AW-18656882934",
+    "gads_rotulo_form": "iBqDCJrw5NQdEPbhpcBF",
+    "gads_rotulo_whats": "mIwqCJ3w5NQdEPbhpcBF",
     # Meta (Instagram/Facebook): ID numérico do pixel.
     "meta_pixel": "",
     "lead_endpoint": "https://script.google.com/macros/s/AKfycbyiS1_WCYjapUdiDx7sBeEbKFnMFDCdb97A2Jjm5yjoVyx7F5OT-eQRfDqi0mxNjx73/exec",
@@ -572,6 +572,8 @@ def page_privacidade():
   <p>Ao pedir um orçamento, coletamos os dados que você preenche no formulário: nome, WhatsApp, condomínio ou empresa, cidade, número aproximado de unidades e perfil.</p>
   <h2>Como usamos</h2>
   <p>Esses dados ficam guardados em um controle interno de acesso restrito da AirLocker Recife e são usados apenas para responder ao seu pedido e elaborar a proposta. Não vendemos nem compartilhamos seus dados com terceiros para fins de marketing.</p>
+  <h2>Cookies e medição de anúncios</h2>
+  <p>Usamos a tag do Google Ads para saber quando uma visita que veio de um anúncio pede orçamento ou clica no WhatsApp. Ela usa cookies e não envia ao Google os dados que você preenche no formulário. O site também guarda no seu navegador, por até 90 dias, de onde veio a sua visita (por exemplo, Google ou anúncio), para sabermos quais canais trazem pedidos. Você pode apagar os cookies a qualquer momento nas configurações do navegador.</p>
   <h2>Seus direitos (LGPD)</h2>
   <p>Você pode pedir a qualquer momento o acesso, a correção ou a exclusão dos seus dados pelo nosso <a href="{wa('Olá! Vim pelo site da AirLocker Recife.')}" target="_blank" rel="noopener">WhatsApp comercial</a>.</p>
 </div></section>
