@@ -28,6 +28,13 @@ SITE = {
     "whats_link": "https://wa.me/message/V7A2R2MB55IXK1",
     "whats_numero": "5581982325324",
     # Endereço do App da Web do Google Apps Script (planilha "CRM Leads – AirLocker Recife").
+    # Medição dos anúncios (preencher quando as contas forem criadas):
+    # Google Ads: ID "AW-XXXXXXXXX" e rótulos das conversões (formulário e clique no WhatsApp).
+    "gads_id": "",
+    "gads_rotulo_form": "",
+    "gads_rotulo_whats": "",
+    # Meta (Instagram/Facebook): ID numérico do pixel.
+    "meta_pixel": "",
     "lead_endpoint": "https://script.google.com/macros/s/AKfycbyiS1_WCYjapUdiDx7sBeEbKFnMFDCdb97A2Jjm5yjoVyx7F5OT-eQRfDqi0mxNjx73/exec",
 }
 CIDADES = ["Recife", "Jaboatão dos Guararapes", "Olinda", "Paulista", "Camaragibe",
@@ -159,6 +166,7 @@ def layout(title, description, path, body, extra_head=""):
   </div>
 </footer>
 <a class="whats-flutuante" href="{wa('Olá! Vim pelo site da AirLocker Recife.')}" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">{WHATS_SVG}</a>
+{medicao_js()}
 </body>
 </html>"""
 
@@ -213,10 +221,10 @@ def form_cta(titulo="Peça uma proposta para o seu condomínio", texto="Conte ra
 function enviarLead(ev){{
   ev.preventDefault();
   var f=ev.target, b=document.getElementById('f-botao');
-  var d=new URLSearchParams(new FormData(f)); d.append('pagina', location.pathname);
+  var d=new URLSearchParams(new FormData(f)); d.append('pagina', location.pathname); d.append('origem', window.alOrigem?window.alOrigem():'');
   var url="{SITE['lead_endpoint']}";
   b.disabled=true; b.textContent='Enviando...';
-  var fim=function(){{ f.hidden=true; document.getElementById('form-ok').hidden=false; }};
+  var fim=function(){{ if(window.alLead) alLead('form'); f.hidden=true; document.getElementById('form-ok').hidden=false; }};
   if(!url){{
     var t='Olá! Quero um orçamento de armário inteligente AirLocker.%0ANome: '+encodeURIComponent(f.nome.value)+'%0AWhatsApp: '+encodeURIComponent(f.whatsapp.value)+'%0ACondomínio/empresa: '+encodeURIComponent(f.condominio.value)+'%0ACidade: '+encodeURIComponent(f.cidade.value)+'%0AUnidades: '+encodeURIComponent(f.unidades.value)+'%0ASou: '+encodeURIComponent(f.perfil.value);
     var n="{SITE['whats_numero']}";
@@ -234,6 +242,57 @@ function alertaErro(){{
   p.innerHTML='Não conseguimos enviar agora. Por favor, chame a gente direto no <a href="{wa('Olá! Vim pelo site da AirLocker Recife.')}" target="_blank" rel="noopener">WhatsApp</a>.';
 }}
 </script>"""
+
+
+ORIGEM_JS = r"""<script>
+/* Origem do visitante: guarda a primeira origem conhecida por 90 dias e envia junto com o formulário */
+(function(){
+  try{
+    var q=new URLSearchParams(location.search), o='';
+    var src=(q.get('utm_source')||'').toLowerCase(), med=(q.get('utm_medium')||'').toLowerCase(), camp=q.get('utm_campaign')||'';
+    if(q.get('gclid')||q.get('gbraid')||q.get('wbraid')||(src==='google'&&/cpc|ppc|paid|ads/.test(med))) o='Google Ads';
+    else if(q.get('fbclid')&&!src) o='Instagram/Facebook';
+    else if(/instagram|facebook|meta|fb|ig/.test(src)) o=(/cpc|paid|ads/.test(med)||q.get('fbclid'))?'Anúncio Instagram/Facebook':'Instagram/Facebook';
+    else if(src) o=src;
+    if(o&&camp) o+=' – '+camp;
+    var guardado=null; try{guardado=JSON.parse(localStorage.getItem('al_origem')||'null')}catch(e){}
+    if(guardado&&Date.now()-guardado.t>90*864e5) guardado=null;
+    if(!o&&!guardado){
+      var r=document.referrer, h='';
+      try{h=r?new URL(r).hostname:''}catch(e){}
+      if(!h||h.indexOf(location.hostname)>=0) o='Direto';
+      else if(/google\./.test(h)) o='Google (orgânico)';
+      else if(/bing\.|yahoo\.|duckduckgo/.test(h)) o='Busca (orgânico)';
+      else if(/instagram|facebook|fb\./.test(h)) o='Instagram/Facebook';
+      else if(/wa\.me|whatsapp/.test(h)) o='WhatsApp';
+      else o='Outro site: '+h;
+    }
+    if(o&&(!guardado||q.toString())) {guardado={o:o,t:Date.now()}; try{localStorage.setItem('al_origem',JSON.stringify(guardado))}catch(e){}}
+    window.alOrigem=function(){return (guardado&&guardado.o)||'Direto'};
+  }catch(e){window.alOrigem=function(){return ''}}
+})();
+</script>"""
+
+
+def medicao_js():
+    """Script de origem + (quando configurados) Google Ads e pixel da Meta, com eventos de lead."""
+    h = [ORIGEM_JS]
+    g, px = SITE.get("gads_id"), SITE.get("meta_pixel")
+    if g:
+        h.append(f'<script async src="https://www.googletagmanager.com/gtag/js?id={g}"></script>'
+                 f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','{g}');</script>")
+    if px:
+        h.append("<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};"
+                 "if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];"
+                 "s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');"
+                 f"fbq('init','{px}');fbq('track','PageView');</script>")
+    rf, rw = SITE.get("gads_rotulo_form"), SITE.get("gads_rotulo_whats")
+    h.append("<script>window.alLead=function(tipo){try{"
+             + (f"if(window.gtag){{var r=tipo==='form'?'{rf}':'{rw}';if(r)gtag('event','conversion',{{send_to:'{g}/'+r}});}}" if g else "")
+             + ("if(window.fbq){fbq('track',tipo==='form'?'Lead':'Contact');}" if px else "")
+             + "}catch(e){}};"
+             "document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[href*=\"wa.me\"]');if(a)window.alLead('whats');});</script>")
+    return "\n".join(h)
 
 
 def faq_html(items):

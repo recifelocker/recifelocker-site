@@ -13,7 +13,7 @@
 
 const EMAIL_AVISO = 'gabriel@magnustelecom.com.br';
 const COLUNAS = ['Data/hora', 'Nome', 'WhatsApp', 'Condomínio/Empresa', 'Cidade', 'Nº de unidades',
-                 'Perfil', 'Página de origem'];
+                 'Perfil', 'Página de origem', 'Origem'];
 
 function doPost(e) {
   const p = (e && e.parameter) || {};
@@ -25,7 +25,7 @@ function doPost(e) {
     return /^[=+\-@]/.test(v) ? "'" + v : v;
   };
   const linha = [new Date(), limpa(p.nome), limpa(p.whatsapp), limpa(p.condominio), limpa(p.cidade),
-                 limpa(p.unidades), limpa(p.perfil), 'Site'];
+                 limpa(p.unidades), limpa(p.perfil), 'Site', limpa(p.origem) || 'Não identificada'];
 
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
@@ -41,7 +41,7 @@ function doPost(e) {
       '<p><b>Nome:</b> ' + esc(p.nome) + '<br><b>WhatsApp:</b> <a href="' + linkWhats + '">' + esc(p.whatsapp) + '</a>' +
       '<br><b>Condomínio/empresa:</b> ' + esc(p.condominio) + '<br><b>Cidade:</b> ' + esc(p.cidade) +
       '<br><b>Unidades:</b> ' + esc(p.unidades) + '<br><b>Perfil:</b> ' + esc(p.perfil) +
-      '<br><b>Origem:</b> Site</p>' +
+      '<br><b>Origem:</b> ' + esc(p.origem || 'Não identificada') + '</p>' +
       '<p><a href="' + SpreadsheetApp.getActive().getUrl() + '">Abrir o CRM de leads</a></p>'
   });
   return resposta({ ok: true });
@@ -60,7 +60,7 @@ function configurar() {
   sh.getRange('A:A').setNumberFormat('dd/MM/yyyy HH:mm');
   sh.getRange(2, 1, sh.getMaxRows() - 1, COLUNAS.length).clearDataValidations();
   sh.setConditionalFormatRules([]);
-  [140, 160, 130, 200, 150, 110, 130, 140].forEach((w, i) => sh.setColumnWidth(i + 1, w));
+  [140, 160, 130, 200, 150, 110, 130, 140, 200].forEach((w, i) => sh.setColumnWidth(i + 1, w));
 }
 
 function planilha() { return SpreadsheetApp.getActive().getSheets()[0]; }
