@@ -159,7 +159,7 @@
     var src=(q.get('utm_source')||'').toLowerCase(), med=(q.get('utm_medium')||'').toLowerCase(), camp=q.get('utm_campaign')||'';
     if(q.get('gclid')||q.get('gbraid')||q.get('wbraid')||(src==='google'&&/cpc|ppc|paid|ads/.test(med))) o='Google Ads';
     else if(q.get('fbclid')&&!src) o='Instagram/Facebook';
-    else if(/instagram|facebook|meta|fb|ig/.test(src)) o=(/cpc|paid|ads/.test(med)||q.get('fbclid'))?'Anúncio Instagram/Facebook':'Instagram/Facebook';
+    else if(/instagram|facebook|meta|fb|ig/.test(src)) o=/cpc|paid|ads/.test(med)?'Anúncio Instagram/Facebook':'Instagram/Facebook';
     else if(src) o=src;
     if(o&&camp) o+=' – '+camp;
     var guardado=null; try{guardado=JSON.parse(localStorage.getItem('al_origem')||'null')}catch(e){}
