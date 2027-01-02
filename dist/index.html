@@ -55,7 +55,7 @@
   <picture class="video-capa"><source media="(max-width:720px)" srcset="/assets/video/capa-celular.webp"><img src="/assets/video/capa.webp" alt="" width="1920" height="816" loading="lazy"></picture>
   <button class="video-play" type="button" id="vid-play" aria-label="Assistir ao vídeo com som"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
   <div class="video-btns" hidden>
-    <button type="button" id="vid-som"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>Assistir com som</span></button>
+    <button type="button" id="vid-som"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>Ativar o som</span></button>
     <button type="button" id="vid-pausa" aria-label="Pausar o vídeo"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pausa" d="M8 5v14M16 5v14"/><path class="i-toca" d="M8 5.5v13l11-6.5z"/></svg></button>
   </div>
 </section>
@@ -178,16 +178,21 @@
   const safari='GestureEvent' in window; let baixando=null;
   const inteiro=()=>baixando||(baixando=fetch(arq()).then(r=>{ if(!r.ok) throw 0; return r.blob(); }).then(b=>{ v.src=URL.createObjectURL(new Blob([b],{type:'video/mp4'})); }).catch(()=>{ baixando=null; }));
   const carrega=()=>{ if(v.src) return null; if(safari) return inteiro(); v.src=arq(); return null; };
-  const inicia=()=>{ const p=v.play(); if(p) p.catch(()=>{ if(!v.muted){ v.muted=true; v.loop=true; rotulo.textContent='Assistir com som'; v.play().catch(()=>{}); } }); };
+  // Padrão: com som. O navegador só permite som depois de um toque ou clique na página;
+  // se bloquear, começa mudo e liga o som no primeiro toque do visitante.
+  let querSom=true;
+  const estado=()=>{ v.loop=v.muted; rotulo.textContent=v.muted?'Ativar o som':'Tirar o som'; som.classList.toggle('chama',v.muted&&querSom); };
+  const inicia=()=>{ v.muted=!querSom; estado(); const p=v.play(); if(p) p.catch(e=>{ if(e&&e.name==='NotAllowedError'&&!v.muted){ v.muted=true; estado(); v.play().catch(()=>{}); } }); };
+  const primeiroToque=ev=>{ if(!querSom||!v.muted||v.paused||!v.src||(ev.target.closest&&ev.target.closest('a,button,input,select,textarea,summary'))) return; v.currentTime=0; inicia(); };
+  ['click','keydown'].forEach(n=>document.addEventListener(n,primeiroToque));
   const toca=()=>{ const c=carrega(); if(c) c.then(()=>{ if(v.src&&!pausado) inicia(); }); else inicia(); };
   v.addEventListener('error',()=>{ if(v.src&&!v.src.startsWith('blob:')) inteiro().then(()=>{ if(!pausado) inicia(); }); });
-  const comSom=()=>{ v.muted=false; v.loop=false; pausado=false; if(v.src) try{v.currentTime=0}catch(e){} rotulo.textContent='Tirar o som'; toca(); };
-  v.loop=true;
+  const comSom=()=>{ querSom=true; pausado=false; if(v.src) try{v.currentTime=0}catch(e){} toca(); };
   v.addEventListener('playing',()=>{ sec.classList.add('tocando'); sec.classList.remove('parado'); btns.hidden=false; pausa.setAttribute('aria-label','Pausar o vídeo'); });
   v.addEventListener('pause',()=>{ sec.classList.add('parado'); pausa.setAttribute('aria-label','Continuar o vídeo'); });
-  v.addEventListener('ended',()=>{ v.muted=true; v.loop=true; rotulo.textContent='Assistir com som'; sec.classList.remove('tocando'); btns.hidden=true; pausado=true; });
+  v.addEventListener('ended',()=>{ sec.classList.remove('tocando'); btns.hidden=true; pausado=true; });
   capa.onclick=comSom;
-  som.onclick=()=>{ if(v.muted) comSom(); else { v.muted=true; v.loop=true; rotulo.textContent='Assistir com som'; } };
+  som.onclick=()=>{ if(v.muted) comSom(); else { querSom=false; v.muted=true; estado(); } };
   pausa.onclick=()=>{ if(v.paused){ pausado=false; toca(); } else { pausado=true; v.pause(); } };
   if('IntersectionObserver' in window) new IntersectionObserver(es=>es.forEach(x=>{
     if(x.isIntersecting){ if(!pausado&&(!calmo||v.src)) toca(); } else if(!v.paused) v.pause();

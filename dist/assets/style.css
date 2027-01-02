@@ -222,6 +222,7 @@ p { margin: 0 0 1em; }
 .video-btns { position: absolute; left: clamp(16px, 5.8vw, 128px); bottom: clamp(14px, 2.4vw, 34px); display: flex; gap: 10px; }
 .video-btns[hidden] { display: none; }
 .video-btns button { display: inline-flex; align-items: center; gap: 9px; min-height: 46px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,.28); background: rgba(7,6,12,.62); backdrop-filter: blur(8px); color: #fff; font: 800 .95rem "Mulish", sans-serif; cursor: pointer; }
+.video-btns button.chama, .video-btns button.chama:hover { background: var(--turquesa); border-color: transparent; color: #06121a; }
 .video-btns button:hover { background: rgba(7,6,12,.85); }
 .video-btns svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
 .video-btns #vid-pausa { padding: 0 13px; }
