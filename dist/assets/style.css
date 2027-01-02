@@ -210,3 +210,22 @@ p { margin: 0 0 1em; }
 .sec > .wrap > .kicker, .sec > .wrap > h2, .sec > .wrap > .lead { text-align: center; margin-left: auto; margin-right: auto; }
 .sec > .wrap > h2 { max-width: 900px; }
 .sec > .wrap > .lead { max-width: 760px; }
+
+/* Vídeo institucional */
+.video-sec { position: relative; background: #120630; overflow: hidden; aspect-ratio: 1920 / 816; max-height: calc(100vh - 72px); width: 100%; border-bottom: 1px solid var(--borda); }
+.video-sec video, .video-capa img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.video-capa { transition: opacity .4s; }
+.video-sec.tocando .video-capa, .video-sec.tocando .video-play { opacity: 0; pointer-events: none; }
+.video-play { position: absolute; inset: 0; margin: auto; width: 92px; height: 92px; border-radius: 50%; border: 0; cursor: pointer; background: var(--turquesa); box-shadow: 0 16px 50px rgba(7,6,12,.45); transition: transform .15s, opacity .3s; }
+.video-play:hover { transform: scale(1.06); }
+.video-play svg { width: 44px; height: 44px; fill: #06121a; display: block; margin: auto; }
+.video-btns { position: absolute; left: clamp(16px, 5.8vw, 128px); bottom: clamp(14px, 2.4vw, 34px); display: flex; gap: 10px; }
+.video-btns[hidden] { display: none; }
+.video-btns button { display: inline-flex; align-items: center; gap: 9px; min-height: 46px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,.28); background: rgba(7,6,12,.62); backdrop-filter: blur(8px); color: #fff; font: 800 .95rem "Mulish", sans-serif; cursor: pointer; }
+.video-btns button:hover { background: rgba(7,6,12,.85); }
+.video-btns svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+.video-btns #vid-pausa { padding: 0 13px; }
+.video-sec .i-toca, .video-sec.parado .i-pausa { display: none; }
+.video-sec.parado .i-toca { display: inline; fill: currentColor; }
+.video-sec button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+@media (max-width: 720px) { .video-sec { aspect-ratio: 3 / 4; max-height: none; } .video-play { width: 76px; height: 76px; top: auto; bottom: 12%; } }

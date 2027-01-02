@@ -357,6 +357,50 @@ def mapa_raio():
 </div>"""
 
 
+VIDEO_SEC = """
+<section class="video-sec" id="video" aria-label="Vídeo: conheça a AirLocker Recife">
+  <video id="vid" playsinline muted preload="none" tabindex="-1" aria-label="Vídeo de apresentação da AirLocker Recife, com narração. O texto na tela acompanha a narração."></video>
+  <picture class="video-capa"><source media="(max-width:720px)" srcset="/assets/video/capa-celular.webp"><img src="/assets/video/capa.webp" alt="" width="1920" height="816" loading="lazy"></picture>
+  <button class="video-play" type="button" id="vid-play" aria-label="Assistir ao vídeo com som"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+  <div class="video-btns" hidden>
+    <button type="button" id="vid-som"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>Assistir com som</span></button>
+    <button type="button" id="vid-pausa" aria-label="Pausar o vídeo"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pausa" d="M8 5v14M16 5v14"/><path class="i-toca" d="M8 5.5v13l11-6.5z"/></svg></button>
+  </div>
+</section>"""
+
+VIDEO_JS = r"""<script>
+(function(){
+  const sec=document.getElementById('video'); if(!sec) return;
+  const v=document.getElementById('vid'), capa=document.getElementById('vid-play'), btns=sec.querySelector('.video-btns'), som=document.getElementById('vid-som'), pausa=document.getElementById('vid-pausa'), rotulo=som.querySelector('span');
+  const calmo=matchMedia('(prefers-reduced-motion: reduce)').matches||(navigator.connection&&navigator.connection.saveData);
+  let pausado=false;
+  const arq=()=>matchMedia('(max-width:720px)').matches?'/assets/video/airlocker-recife-celular.mp4':'/assets/video/airlocker-recife.mp4';
+  // O Safari só toca vídeo servido em partes (HTTP 206), e a hospedagem responde 200: nele, baixa inteiro e toca da memória.
+  const safari='GestureEvent' in window; let baixando=null;
+  const inteiro=()=>baixando||(baixando=fetch(arq()).then(r=>{ if(!r.ok) throw 0; return r.blob(); }).then(b=>{ v.src=URL.createObjectURL(new Blob([b],{type:'video/mp4'})); }).catch(()=>{ baixando=null; }));
+  const carrega=()=>{ if(v.src) return null; if(safari) return inteiro(); v.src=arq(); return null; };
+  const inicia=()=>{ const p=v.play(); if(p) p.catch(()=>{ if(!v.muted){ v.muted=true; v.loop=true; rotulo.textContent='Assistir com som'; v.play().catch(()=>{}); } }); };
+  const toca=()=>{ const c=carrega(); if(c) c.then(()=>{ if(v.src&&!pausado) inicia(); }); else inicia(); };
+  v.addEventListener('error',()=>{ if(v.src&&!v.src.startsWith('blob:')) inteiro().then(()=>{ if(!pausado) inicia(); }); });
+  const comSom=()=>{ v.muted=false; v.loop=false; pausado=false; if(v.src) try{v.currentTime=0}catch(e){} rotulo.textContent='Tirar o som'; toca(); };
+  v.loop=true;
+  v.addEventListener('playing',()=>{ sec.classList.add('tocando'); sec.classList.remove('parado'); btns.hidden=false; pausa.setAttribute('aria-label','Pausar o vídeo'); });
+  v.addEventListener('pause',()=>{ sec.classList.add('parado'); pausa.setAttribute('aria-label','Continuar o vídeo'); });
+  v.addEventListener('ended',()=>{ v.muted=true; v.loop=true; rotulo.textContent='Assistir com som'; sec.classList.remove('tocando'); btns.hidden=true; pausado=true; });
+  capa.onclick=comSom;
+  som.onclick=()=>{ if(v.muted) comSom(); else { v.muted=true; v.loop=true; rotulo.textContent='Assistir com som'; } };
+  pausa.onclick=()=>{ if(v.paused){ pausado=false; toca(); } else { pausado=true; v.pause(); } };
+  if('IntersectionObserver' in window) new IntersectionObserver(es=>es.forEach(x=>{
+    if(x.isIntersecting){ if(!pausado&&(!calmo||v.src)) toca(); } else if(!v.paused) v.pause();
+  }),{threshold:.35}).observe(sec);
+})();
+</script>"""
+
+VIDEO_SCHEMA = {"@context": "https://schema.org", "@type": "VideoObject", "name": "Conheça a AirLocker Recife",
+    "description": "Quem é a AirLocker Recife e como o armário inteligente organiza as encomendas do condomínio: entrega a qualquer hora, código no WhatsApp, painel para o síndico e locação mensal.",
+    "thumbnailUrl": "https://recifelocker.com.br/assets/video/capa.webp", "contentUrl": "https://recifelocker.com.br/assets/video/airlocker-recife.mp4", "uploadDate": "2027-01-01T21:00:00-03:00", "duration": "PT51S"}
+
+
 def page_home(posts):
     body = f"""
 <section class="hero"><div class="wrap">
@@ -372,6 +416,7 @@ def page_home(posts):
   </div>
   <div class="hero-img"><div class="brilho"></div><img class="render" src="/assets/img/locker12.webp" alt="Armário inteligente AirLocker de 12 portas com tablet" width="520" height="975" fetchpriority="high"></div>
 </div></section>
+{VIDEO_SEC}
 
 <section class="sec"><div class="wrap">
   <span class="kicker">Por que ter um locker</span>
@@ -460,6 +505,7 @@ def page_home(posts):
   </div>
   <div class="pontos" id="pontos"></div>
 {CARROSSEL_JS}
+{VIDEO_JS}
 </div></section>
 
 <section class="sec"><div class="wrap">
@@ -487,7 +533,7 @@ def page_home(posts):
 """
     return layout("Armário inteligente para condomínio em Recife | AirLocker Recife",
                   "Locação de armários inteligentes (smart lockers) para condomínios em Recife e Região Metropolitana. Encomendas com aviso pelo WhatsApp e retirada 24h.",
-                  "/", body, jsonld(BUSINESS) + faq_schema(FAQ[:5]))
+                  "/", body, jsonld(BUSINESS) + jsonld(VIDEO_SCHEMA) + faq_schema(FAQ[:5]))
 
 
 def page_area():
